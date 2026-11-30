@@ -804,17 +804,34 @@
     // =========================================================================
     // DIGITAL FRAMED ARTWORK COMPONENT
     // =========================================================================
-    function getAspectClass(orientation) {
-      const norm = (orientation || 'Portrait').toLowerCase();
-      if (norm === 'landscape') return 'aspect-[4/3]';
-      if (norm === 'square') return 'aspect-square';
-      return 'aspect-[4/5]';
+    function getAspectRatioStyle(painting) {
+      const dims = painting.dimensions || '';
+      const match = dims.match(/(\d+(?:\.\d+)?)\s*[×xX*]\s*(\d+(?:\.\d+)?)/);
+      if (match) {
+        const w = parseFloat(match[1]);
+        const h = parseFloat(match[2]);
+        if (w > 0 && h > 0) {
+          return `aspect-ratio: ${w} / ${h};`;
+        }
+      }
+      const norm = (painting.orientation || 'Portrait').toLowerCase();
+      if (norm === 'landscape') return 'aspect-ratio: 4 / 3;';
+      if (norm === 'square') return 'aspect-ratio: 1 / 1;';
+      return 'aspect-ratio: 4 / 5;';
+    }
+
+    function handleArtworkImageLoad(img) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      const canvas = img.closest('.canvas-surface');
+      if (canvas) {
+        canvas.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      }
     }
 
     function renderFramedArtwork(painting, mode = 'grid') {
       const frame = FRAME_STYLES[painting.randomFrame] || FRAME_STYLES.oak;
       const hasImage = painting.imageUrl && painting.imageUrl.trim() !== '';
-      const aspectClass = getAspectClass(painting.orientation);
+      const aspectStyle = getAspectRatioStyle(painting);
 
       const outerPad = mode === 'detail' ? 'p-3 sm:p-4' : 'p-2.5 sm:p-3';
       const innerPad = mode === 'detail' ? 'p-4 sm:p-6' : 'p-3 sm:p-4';
@@ -824,15 +841,16 @@
           <!-- Archival Mat Board -->
           <div class="${innerPad} ${frame.matBg} border border-sand/90">
             <!-- Canvas Surface -->
-            <div class="canvas-surface relative w-full ${aspectClass} overflow-hidden border border-taupe/20 flex flex-col items-center justify-center text-center">
+            <div style="${aspectStyle}" class="canvas-surface relative w-full overflow-hidden border border-taupe/20 flex flex-col items-center justify-center text-center">
               ${
                 hasImage
                   ? `
                     <img
                       src="${escapeHtml(painting.imageUrl)}"
                       alt="${escapeHtml(painting.title)}"
+                      onload="handleArtworkImageLoad(this)"
                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                      class="w-full h-full object-cover transition-transform duration-700 ease-out ${mode === 'grid' ? 'group-hover:scale-105' : ''}"
+                      class="w-full h-full object-contain transition-transform duration-700 ease-out ${mode === 'grid' ? 'group-hover:scale-105' : ''}"
                     />
                     <div style="display:none;" class="absolute inset-0 flex flex-col items-center justify-center p-6">
                       ${renderNoImageFallback(painting)}
