@@ -176,103 +176,527 @@
 
   <script>
     // =========================================================================
+    // 0. FEATURE FLAGS
+    // =========================================================================
+    const FEATURES = {
+      // When true, disables the Call, Text, and Email action links for non-mobile (desktop) users
+      disableContactButtonsOnDesktop: true
+    };
+
+    function isMobileDevice() {
+      if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+        return navigator.userAgentData.mobile;
+      }
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+    }
+
+    // =========================================================================
     // 1. CONTACT DETAILS — EDIT YOUR PHONE & EMAIL HERE
     // =========================================================================
     const CONTACT_INFO = {
-      phoneDisplay: '(555) 234-8910',
-      phoneRaw: '+15552348910',
-      email: 'rick@rickhjones.example.com'
+      phoneDisplay: '(513) 405-8873',
+      phoneRaw: '+15134058873',
+      email: 'rickjonespaintings@gmail.com'
     };
 
     // =========================================================================
     // 2. ARTIST PORTRAIT & BIO — EDIT YOUR PHOTO URL, QUOTE & BIO HERE
     // =========================================================================
     const ARTIST_PROFILE = {
-      portraitUrl: '', // Paste a URL or relative path like 'images/rick-portrait.jpg'
+      portraitUrl: '', // Paste a URL or relative path like 'photos/rick-portrait.png'
       quote: 'Every canvas begins with light—capturing the quiet warmth that turns an ordinary landscape or room into a place of stillness.',
       bio: 'Rick H. Jones paints original oil paintings exploring natural light, quiet landscapes, and intimate still lifes, with an emphasis on warmth, atmosphere, and timeless composition.'
     };
 
     // =========================================================================
-    // 3. ARTWORKS LIST — ADD, EDIT, OR REMOVE PAINTINGS HERE
-    //    All works are Oil paintings. Digital frame trim is randomized automatically.
-    //    Fields:
-    //      id          : Unique short ID (e.g. 'work-1', 'work-2')
-    //      title       : Painting title
-    //      price       : Price string (e.g. '$1,450')
-    //      dimensions  : Size string (e.g. '24 × 30 IN')
-    //      framed      : true (Framed) or false (Unframed)
-    //      orientation : 'Portrait' | 'Landscape' | 'Square'
-    //      sold        : false (Available) or true (Sold — stays visible with Sold badge)
-    //      imageUrl    : Image URL or local path (e.g. 'images/amber-ridge.jpg')
-    //      story       : The story behind the painting
+    // 3. ARTWORKS LIST (44 ORIGINAL OIL PAINTINGS)
+    //    Photos stored in 'photos/<Title>.png'
     // =========================================================================
     const ARTWORKS = [
       {
-        id: 'work-1',
-        title: 'Amber Ridge at First Light',
-        price: '$1,450',
-        dimensions: '24 × 30 IN',
+        id: "rj001",
+        title: "Desert Lanterns",
+        price: "$400",
+        dimensions: "8 × 10 IN",
         framed: true,
-        orientation: 'Portrait',
+        orientation: "Portrait",
         sold: false,
-        imageUrl: '',
-        story: 'Painted over several quiet mornings watching warm amber light spill across the eastern ridge. Layered glazes of burnt sienna, raw umber, and soft ivory create a luminous, tranquil atmosphere.'
+        imageUrl: "photos/Desert Lanterns.png",
+        story: "Desert sunset, saguaros silhouetted, glowing cholla in front. Signed \"RH Jones 24\"."
       },
       {
-        id: 'work-2',
-        title: 'Terracotta Vessels & Wild Olive',
-        price: '$1,100',
-        dimensions: '18 × 24 IN',
+        id: "rj002",
+        title: "Saguaro Sentinel",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
         framed: true,
-        orientation: 'Portrait',
+        orientation: "Portrait",
         sold: false,
-        imageUrl: '',
-        story: 'An intimate studio still life celebrating tactile earth tones, weathered ceramic forms, and silvery olive branches gathered after late-afternoon rain.'
+        imageUrl: "photos/Saguaro Sentinel.png",
+        story: "Single tall saguaro against a blazing orange and purple sky, purple ground. Signed \"RH Jones 25\"."
       },
       {
-        id: 'work-3',
-        title: 'Solitude Along the Low Tide',
-        price: '$2,200',
-        dimensions: '36 × 48 IN',
+        id: "rj003",
+        title: "Superstition Trail",
+        price: "$770",
+        dimensions: "11 × 14 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Superstition Trail.png",
+        story: "Green canopy, blue stream, paw prints in the sand. Signed \"RH Jones 24\"."
+      },
+      {
+        id: "rj004",
+        title: "Window to the Sky",
+        price: "$924",
+        dimensions: "11 × 14 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Window to the Sky.png",
+        story: "Red rock arch framing blue sky, twisted bleached dead wood in front."
+      },
+      {
+        id: "rj005",
+        title: "Rays Over the Valley",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Rays Over the Valley.png",
+        story: "Framed sunset, sunbeams bursting through clouds over dark mountains and the Valley below. Signed \"RH Jones 24\"."
+      },
+      {
+        id: "rj006",
+        title: "Sunset on Camelback",
+        price: "$2,160",
+        dimensions: "12 × 36 IN",
         framed: false,
-        orientation: 'Landscape',
+        orientation: "Landscape",
+        sold: false,
+        imageUrl: "photos/Sunset on Camelback.png",
+        story: "Wide panorama of Camelback Mountain, big red peak glowing at sunset, ranges fading on both sides."
+      },
+      {
+        id: "rj007",
+        title: "Amaryllis Duet",
+        price: "$1,040",
+        dimensions: "13 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Amaryllis Duet.png",
+        story: "Two large red amaryllis blooms close up, black frame. Signed \"RH Jones\"."
+      },
+      {
+        id: "rj008",
+        title: "Orchid Trio",
+        price: "$825",
+        dimensions: "11 × 15 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Orchid Trio.png",
+        story: "Three pink orchid blooms on a diagonal stem, black frame, dark green background."
+      },
+      {
+        id: "rj009",
+        title: "Magenta Orchids",
+        price: "$900",
+        dimensions: "12 × 15 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Magenta Orchids.png",
+        story: "Cluster of magenta orchid blooms, black frame. Signed \"RH Jones\"."
+      },
+      {
+        id: "rj010",
+        title: "Peruvian Lily",
+        price: "$1,040",
+        dimensions: "13 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Peruvian Lily.png",
+        story: "Speckled yellow-pink alstroemeria (Peruvian lily) blooms, black frame, dark green background."
+      },
+      {
+        id: "rj011",
+        title: "Through the Aspens",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Through the Aspens.png",
+        story: "White-barked aspens framing a cabin and blue mountains, black frame."
+      },
+      {
+        id: "rj012",
+        title: "The Canyon Path",
+        price: "$480",
+        dimensions: "8 × 10 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/The Canyon Path.png",
+        story: "Red-rock canyon, trail through green vegetation. Signed '25."
+      },
+      {
+        id: "rj013",
+        title: "Mirror Lake",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Mirror Lake.png",
+        story: "Lake seen through tall pine trunks, mirror reflection, evergreen far shore, rocky outcrop."
+      },
+      {
+        id: "rj014",
+        title: "The Grand Tetons",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/The Grand Tetons.png",
+        story: "Jagged peaks, big clouds, golden foothills, pine forest."
+      },
+      {
+        id: "rj015",
+        title: "Storm Coming",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Storm Coming.png",
+        story: "Dirt road through a green meadow, trees, towering storm clouds. Signed '24."
+      },
+      {
+        id: "rj016",
+        title: "Saguaro Silhouette",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Saguaro Silhouette.png",
+        story: "Vertical saguaro sunset, fiery orange/red/blue sky, dark ground. Signed '24."
+      },
+      {
+        id: "rj017",
+        title: "The Old Juniper",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/The Old Juniper.png",
+        story: "Gnarled juniper, twisted trunk and roots, red rock formations, blue sky. Signed '24."
+      },
+      {
+        id: "rj018",
+        title: "Juniper Vista",
+        price: "$924",
+        dimensions: "11 × 14 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Juniper Vista.png",
+        story: "Twisted juniper with green canopy over red boulders, canyon vista with mesas behind. Signed '24."
+      },
+      {
+        id: "rj019",
+        title: "Sunset on Superstition",
+        price: "$2,160",
+        dimensions: "12 × 36 IN",
+        framed: false,
+        orientation: "Landscape",
+        sold: false,
+        imageUrl: "photos/Sunset on Superstition.png",
+        story: "Superstition Mountain at sunset, saguaros, agave, shrubs and rocks. Signed '24."
+      },
+      {
+        id: "rj020",
+        title: "Dusk at Superstition Mountain",
+        price: "$4,320",
+        dimensions: "24 × 36 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Dusk at Superstition Mountain.png",
+        story: "Larger piece, more desert, smaller mountain view. 24x36, '24."
+      },
+      {
+        id: "rj021",
+        title: "Golden Slipper",
+        price: "$720",
+        dimensions: "12 × 12 IN",
+        framed: true,
+        orientation: "Square",
+        sold: false,
+        imageUrl: "photos/Golden Slipper.png",
+        story: "Single yellow lady's slipper orchid, orange pouch, ruffled yellow petals, green leaves, dark background, black frame. Signed \"RH Jones\"."
+      },
+      {
+        id: "rj022",
+        title: "The Pine Path",
+        price: "$1,920",
+        dimensions: "16 × 20 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/The Pine Path.png",
+        story: "Forest trail, tall pines framing a sunlit path, ferns along the edges, black frame."
+      },
+      {
+        id: "rj023",
+        title: "Left Behind",
+        price: "$864",
+        dimensions: "12 × 12 IN",
+        framed: true,
+        orientation: "Square",
+        sold: false,
+        imageUrl: "photos/Left Behind.png",
+        story: "Abandoned house in Canada, framed."
+      },
+      {
+        id: "rj024",
+        title: "Big Boulder Trail",
+        price: "$1,920",
+        dimensions: "16 × 20 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Big Boulder Trail.png",
+        story: "Forest trail through green woods with a large boulder on the right, white frame."
+      },
+      {
+        id: "rj025",
+        title: "River Reflections",
+        price: "$864",
+        dimensions: "12 × 18 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/River Reflections.png",
+        story: "Still river with mirror reflections of trees, mountains and clouds, green banks, white frame. Signed \"RH Jones 17\"."
+      },
+      {
+        id: "rj026",
+        title: "Smoky Mountain Overlook",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Smoky Mountain Overlook.png",
+        story: "Layered green mountain ridges fading into the distance, overhanging branch with green leaves and red blossoms across the top, cloudy sky, black frame. Signed \"RH Jones 20\"."
+      },
+      {
+        id: "rj027",
+        title: "Sunlit Path",
+        price: "$1,152",
+        dimensions: "12 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Sunlit Path.png",
+        story: "Forest road through tall trees with sunbeams cutting through the canopy onto the road, bright clearing ahead."
+      },
+      {
+        id: "rj028",
+        title: "Sunset Creek",
+        price: "$616",
+        dimensions: "11 × 14 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Sunset Creek.png",
+        story: "Creek winding through a green meadow at sunset, orange sky reflected in the water, trees framing both sides, distant mountains. Signed \"RH Jones 24\"."
+      },
+      {
+        id: "rj029",
+        title: "Canyon River",
+        price: "$960",
+        dimensions: "12 × 16 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Canyon River.png",
+        story: "Rocky river running through a green valley toward sunlit red-rock peaks, lush green trees. Signed \"RH Jones\"."
+      },
+      {
+        id: "rj030",
+        title: "Autumn River",
+        price: "$770",
+        dimensions: "11 × 14 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Autumn River.png",
+        story: "Autumn scene, river rapids on the left, big gnarled trunk with a burst of orange-gold leaves, fall color throughout, rocks along the bank. Signed \"RH Jones\"."
+      },
+      {
+        id: "rj031",
+        title: "Kentucky Laurel",
+        price: "$960",
+        dimensions: "12 × 16 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Kentucky Laurel.png",
+        story: "Rocky mountain overlook, white-gray rock, green mountain laurel bushes in the foreground, red autumn trees, valley below. Signed \"RH Jones 18\"."
+      },
+      {
+        id: "rj032",
+        title: "Twisted Pine",
+        price: "$924",
+        dimensions: "11 × 14 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Twisted Pine.png",
+        story: "Rocky red-dirt trail through wildflowers and rocks, tall pines, blue mountain ridges in the distance, cloudy sky; gnarled twisted pine trunk on the right. Signed \"RH Jones 24\"."
+      },
+      {
+        id: "rj033",
+        title: "Bare Tree Trail",
+        price: "$1,080",
+        dimensions: "12 × 15 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Bare Tree Trail.png",
+        story: "Forest with bare leafless trees, mossy green forest floor, winding trail, bent bare trunk arching over the trail, blue sky, black frame. Signed \"RH Jones 21\"."
+      },
+      {
+        id: "rj034",
+        title: "Birch Tree Trail",
+        price: "$1,176",
+        dimensions: "14 × 14 IN",
+        framed: true,
+        orientation: "Square",
         sold: true,
-        imageUrl: '',
-        story: 'A sweeping coastal horizon balancing muted sage waters against warm sandbars and soft dusk reflections. Designed as a grounding centerpiece for a living space.'
+        imageUrl: "photos/Birch Tree Trail.png",
+        story: "Birch forest trail, sunlit path through white-barked birch trees, bright green and yellow foliage. Signed \"RH Jones 18\"."
       },
       {
-        id: 'work-4',
-        title: 'Orchard Path in Late October',
-        price: '$980',
-        dimensions: '16 × 20 IN',
+        id: "rj035",
+        title: "Ghost Gum Tree Path",
+        price: "$924",
+        dimensions: "11 × 14 IN",
         framed: true,
-        orientation: 'Portrait',
-        sold: false,
-        imageUrl: '',
-        story: 'Rich ochre leaves and long afternoon shadows trace a quiet footpath through an old orchard. Expressive brushwork adds warmth and movement.'
+        orientation: "Portrait",
+        sold: true,
+        imageUrl: "photos/Ghost Gum Tree Path.png",
+        story: "Gnarled pale ghost gum trees framing a rocky path through green grass, blue sky. Signed \"RH Jones 19\"."
       },
       {
-        id: 'work-5',
-        title: 'Evening Hearth & Linen',
-        price: '$1,350',
-        dimensions: '24 × 24 IN',
+        id: "rj036",
+        title: "Billowing Storm",
+        price: "$3,600",
+        dimensions: "24 × 30 IN",
         framed: false,
-        orientation: 'Square',
+        orientation: "Portrait",
         sold: false,
-        imageUrl: '',
-        story: 'Exploring the quiet beauty of domestic warmth—soft candlelight dancing across folded linen and aged timber.'
+        imageUrl: "photos/Billowing Storm.png",
+        story: "A towering billowing storm cloud over a red desert mountain, bright blue sky, green valley below and a rocky cactus-covered slope at left. Signed 'RH Jones 24'."
       },
       {
-        id: 'work-6',
-        title: 'High Desert Dusk',
-        price: '$1,750',
-        dimensions: '30 × 40 IN',
+        id: "rj037",
+        title: "Country Sunset",
+        price: "$576",
+        dimensions: "12 × 12 IN",
         framed: true,
-        orientation: 'Landscape',
+        orientation: "Square",
         sold: false,
-        imageUrl: '',
-        story: 'Inspired by twilight skies over open canyon country, blending deep espresso shadows with glowing terracotta and antique gold horizons.'
+        imageUrl: "photos/Country Sunset.png",
+        story: "A weathered old barn under a blazing red-orange sunset sky, green fields and yellow wildflowers in the foreground."
+      },
+      {
+        id: "rj038",
+        title: "Desert Sparkle",
+        price: "$4,320",
+        dimensions: "24 × 36 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Desert Sparkle.png",
+        story: "A desert sunset bursting over a distant mountain, tall saguaro in the foreground, pink sand and vivid purple clouds."
+      },
+      {
+        id: "rj039",
+        title: "Leaning Sycamore",
+        price: "$576",
+        dimensions: "12 × 12 IN",
+        framed: true,
+        orientation: "Square",
+        sold: false,
+        imageUrl: "photos/Leaning Sycamore.png",
+        story: "A leaning sycamore over a still pond, trees and blue sky mirrored in the water, lush green woods around."
+      },
+      {
+        id: "rj040",
+        title: "Mountain Rhododendron",
+        price: "$768",
+        dimensions: "12 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Mountain Rhododendron.png",
+        story: "Pink rhododendron blooms and wildflowers in a mountain meadow, forested slopes rising under a bright blue sky. Signed 'RH Jones 18'."
+      },
+      {
+        id: "rj041",
+        title: "Red Rock Cliffs",
+        price: "$4,320",
+        dimensions: "24 × 36 IN",
+        framed: false,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Red Rock Cliffs.png",
+        story: "Towering red rock cliffs under a bright blue sky, desert floor dotted with saguaros and shrubs. Signed 'RH Jones 20'."
+      },
+      {
+        id: "rj042",
+        title: "Study in Blue and Green",
+        price: "$320",
+        dimensions: "8 × 10 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Study in Blue and Green.png",
+        story: "Layers of blue sky and green forested hills, white clouds drifting over the ridges."
+      },
+      {
+        id: "rj043",
+        title: "Superstition Study",
+        price: "$320",
+        dimensions: "8 × 10 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/Superstition Study.png",
+        story: "Rugged orange-red Superstition Mountains under a blue sky, green desert foreground with a saguaro. Signed 'RH Jones 20'."
+      },
+      {
+        id: "rj044",
+        title: "White Water Cliffs",
+        price: "$960",
+        dimensions: "12 × 16 IN",
+        framed: true,
+        orientation: "Portrait",
+        sold: false,
+        imageUrl: "photos/White Water Cliffs.png",
+        story: "White water rushing between boulders at the base of a tall gray cliff, lush green trees on the far bank, blue sky above."
       }
     ];
 
@@ -456,7 +880,7 @@
             ${escapeHtml(painting.title)}
           </span>
           <span class="text-[11px] uppercase tracking-[0.2em] text-taupe mt-1">
-            Original Oil Painting &middot; ${escapeHtml(painting.dimensions || '24 × 30 IN')}
+            Original Oil Painting &middot; ${escapeHtml(painting.dimensions || '12 × 16 IN')}
           </span>
           <span class="w-8 h-[1px] bg-terracotta/50 mt-2.5"></span>
         </div>
@@ -766,10 +1190,56 @@
     // =========================================================================
     function renderContactView() {
       const selected = state.inquiryPainting && !state.inquiryPainting.sold ? state.inquiryPainting : null;
+      const disableButtons = FEATURES.disableContactButtonsOnDesktop && !isMobileDevice();
 
       const defaultMsg = selected
         ? `Hello Rick, I would like to inquire about purchasing "${selected.title}" (${selected.dimensions}, ${selected.price}). Please let me know availability and next steps.`
         : '';
+
+      const callCardContent = `
+        <div>
+          <div class="w-11 h-11 bg-terracotta/10 text-terracotta flex items-center justify-center mb-4 ${disableButtons ? '' : 'group-hover:bg-terracotta group-hover:text-espresso'} transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <h2 class="font-serif text-xl text-espresso">Direct Call</h2>
+          <p class="text-sm font-semibold text-terracotta mt-1 select-all">${escapeHtml(CONTACT_INFO.phoneDisplay)}</p>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-taupe ${disableButtons ? '' : 'group-hover:text-espresso'} mt-5 block">
+          ${disableButtons ? 'Mobile Only' : 'Tap to Call &rarr;'}
+        </span>
+      `;
+
+      const textCardContent = `
+        <div>
+          <div class="w-11 h-11 bg-sage/10 text-sage flex items-center justify-center mb-4 ${disableButtons ? '' : 'group-hover:bg-sage group-hover:text-espresso'} transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <h2 class="font-serif text-xl text-espresso">Text Message</h2>
+          <p class="text-sm font-semibold text-sage mt-1 select-all">${escapeHtml(CONTACT_INFO.phoneDisplay)}</p>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-taupe ${disableButtons ? '' : 'group-hover:text-espresso'} mt-5 block">
+          ${disableButtons ? 'Mobile Only' : 'Send SMS &rarr;'}
+        </span>
+      `;
+
+      const emailCardContent = `
+        <div>
+          <div class="w-11 h-11 bg-gold/15 text-gold flex items-center justify-center mb-4 ${disableButtons ? '' : 'group-hover:bg-gold group-hover:text-espresso'} transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h2 class="font-serif text-xl text-espresso">Direct Email</h2>
+          <p class="text-xs font-semibold text-gold mt-1.5 break-all select-all">${escapeHtml(CONTACT_INFO.email)}</p>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-taupe ${disableButtons ? '' : 'group-hover:text-espresso'} mt-5 block">
+          ${disableButtons ? 'Mobile Only' : 'Compose Email &rarr;'}
+        </span>
+      `;
 
       return `
         <div class="view-enter">
@@ -824,62 +1294,45 @@
 
             <!-- 3 Contact Cards: Call, Text, Email -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <!-- Direct Call -->
-              <a
-                href="tel:${escapeHtml(CONTACT_INFO.phoneRaw)}"
-                class="group bg-alabaster hover:bg-linen border border-sand border-t-4 border-t-terracotta p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="w-11 h-11 bg-terracotta/10 text-terracotta flex items-center justify-center mb-4 group-hover:bg-terracotta group-hover:text-espresso transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                  </div>
-                  <h2 class="font-serif text-xl text-espresso">Direct Call</h2>
-                  <p class="text-sm font-semibold text-terracotta mt-1">${escapeHtml(CONTACT_INFO.phoneDisplay)}</p>
-                </div>
-                <span class="text-[11px] uppercase tracking-[0.16em] text-taupe group-hover:text-espresso mt-5 block">
-                  Tap to Call &rarr;
-                </span>
-              </a>
+              ${
+                disableButtons
+                  ? `
+                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-terracotta/50 p-6 opacity-75 cursor-not-allowed flex flex-col justify-between">
+                      ${callCardContent}
+                    </div>
+                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-sage/50 p-6 opacity-75 cursor-not-allowed flex flex-col justify-between">
+                      ${textCardContent}
+                    </div>
+                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-gold/50 p-6 opacity-75 cursor-not-allowed flex flex-col justify-between">
+                      ${emailCardContent}
+                    </div>
+                  `
+                  : `
+                    <!-- Direct Call -->
+                    <a
+                      href="tel:${escapeHtml(CONTACT_INFO.phoneRaw)}"
+                      class="group bg-alabaster hover:bg-linen border border-sand border-t-4 border-t-terracotta p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
+                    >
+                      ${callCardContent}
+                    </a>
 
-              <!-- Direct Text / SMS -->
-              <a
-                href="sms:${escapeHtml(CONTACT_INFO.phoneRaw)}${selected ? `?body=${encodeURIComponent(`Hi Rick, I would like to inquire about "${selected.title}" (${selected.price}).`)}` : ''}"
-                class="group bg-alabaster hover:bg-sageLight/60 border border-sand border-t-4 border-t-sage p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="w-11 h-11 bg-sage/10 text-sage flex items-center justify-center mb-4 group-hover:bg-sage group-hover:text-espresso transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                    </svg>
-                  </div>
-                  <h2 class="font-serif text-xl text-espresso">Text Message</h2>
-                  <p class="text-sm font-semibold text-sage mt-1">${escapeHtml(CONTACT_INFO.phoneDisplay)}</p>
-                </div>
-                <span class="text-[11px] uppercase tracking-[0.16em] text-taupe group-hover:text-espresso mt-5 block">
-                  Send SMS &rarr;
-                </span>
-              </a>
+                    <!-- Direct Text / SMS -->
+                    <a
+                      href="sms:${escapeHtml(CONTACT_INFO.phoneRaw)}${selected ? `?body=${encodeURIComponent(`Hi Rick, I would like to inquire about "${selected.title}" (${selected.price}).`)}` : ''}"
+                      class="group bg-alabaster hover:bg-sageLight/60 border border-sand border-t-4 border-t-sage p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
+                    >
+                      ${textCardContent}
+                    </a>
 
-              <!-- Direct Email -->
-              <a
-                href="mailto:${escapeHtml(CONTACT_INFO.email)}?subject=${encodeURIComponent(selected ? `Artwork Inquiry: ${selected.title}` : 'Artwork Inquiry — Rick H. Jones')}&body=${encodeURIComponent(defaultMsg)}"
-                class="group bg-alabaster hover:bg-goldLight/70 border border-sand border-t-4 border-t-gold p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div class="w-11 h-11 bg-gold/15 text-gold flex items-center justify-center mb-4 group-hover:bg-gold group-hover:text-espresso transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <h2 class="font-serif text-xl text-espresso">Direct Email</h2>
-                  <p class="text-xs font-semibold text-gold mt-1.5 break-all">${escapeHtml(CONTACT_INFO.email)}</p>
-                </div>
-                <span class="text-[11px] uppercase tracking-[0.16em] text-taupe group-hover:text-espresso mt-5 block">
-                  Compose Email &rarr;
-                </span>
-              </a>
+                    <!-- Direct Email -->
+                    <a
+                      href="mailto:${escapeHtml(CONTACT_INFO.email)}?subject=${encodeURIComponent(selected ? `Artwork Inquiry: ${selected.title}` : 'Artwork Inquiry — Rick H. Jones')}&body=${encodeURIComponent(defaultMsg)}"
+                      class="group bg-alabaster hover:bg-goldLight/70 border border-sand border-t-4 border-t-gold p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
+                    >
+                      ${emailCardContent}
+                    </a>
+                  `
+              }
             </div>
           </section>
         </div>
