@@ -67,7 +67,6 @@
         repeating-linear-gradient(0deg, rgba(63,64,58,.018) 0, rgba(63,64,58,.018) 1px, transparent 1px, transparent 5px),
         repeating-linear-gradient(90deg, rgba(63,64,58,.014) 0, rgba(63,64,58,.014) 1px, transparent 1px, transparent 5px);
     }
-    .gallery-wall-ambient { background: var(--palette-cream); }
 
     .view-enter { animation: viewFadeIn .32s ease-out both; }
     @keyframes viewFadeIn {
@@ -185,14 +184,15 @@
 
   <script>
     // =========================================================================
-    // 0. GALLERY SCALE & FEATURE FLAGS — EDIT SCALER HERE
+    // 0. GALLERY SCALER & FEATURE FLAGS — EDIT SCALER HERE
     // =========================================================================
-    // GALLERY_IMAGE_SCALER controls the overall display size of all paintings in
-    // the gallery while preserving exact real-world inch proportions:
-    //   1.0 = 100% (a 36" wide painting fills 100% of its column; 12" is 33.33%)
-    //   1.5 = 150% (scales every painting up 1.5x equally)
-    //   0.8 = 80%  (scales every painting down to 80% equally)
-    const GALLERY_IMAGE_SCALER = 3.0;
+    // GALLERY_IMAGE_SCALER controls the real-world pixel scale across ALL images:
+    //   1.0 = 100% (10 pixels per real-world inch -> 12" = 120px, 36" = 360px)
+    //   1.5 = 150% (15 pixels per real-world inch -> 12" = 180px, 36" = 540px)
+    //   0.8 = 80%  ( 8 pixels per real-world inch -> 12" =  96px, 36" = 288px)
+    // Every 12" edge is identical in pixels; every 36" edge is strictly 3x of 12".
+    const GALLERY_IMAGE_SCALER = 1.0;
+    const BASE_PIXELS_PER_INCH = 10;
 
     const FEATURES = {
       disableContactButtonsOnDesktop: true
@@ -227,7 +227,7 @@
     };
 
     // =========================================================================
-    // 3. ARTWORKS LIST (ORIGINAL OIL PAINTINGS)
+    // 3. ARTWORKS LIST (ORIGINAL OIL PAINTINGS WITH EXPLICIT REAL-WORLD SIZE)
     // =========================================================================
     const ARTWORKS = [
       {
@@ -235,6 +235,8 @@
         title: "Desert Lanterns",
         price: "$400",
         dimensions: "8 × 10 IN",
+        widthIn: 8,
+        heightIn: 10,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -246,6 +248,8 @@
         title: "Saguaro Sentinel",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -257,6 +261,8 @@
         title: "Superstition Trail",
         price: "$770",
         dimensions: "11 × 14 IN",
+        widthIn: 11,
+        heightIn: 14,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -268,6 +274,8 @@
         title: "Window to the Sky",
         price: "$924",
         dimensions: "11 × 14 IN",
+        widthIn: 11,
+        heightIn: 14,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -279,6 +287,8 @@
         title: "Rays Over the Valley",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -290,6 +300,8 @@
         title: "Sunset on Camelback",
         price: "$2,160",
         dimensions: "12 × 36 IN",
+        widthIn: 36,
+        heightIn: 12,
         framed: false,
         orientation: "Landscape",
         sold: false,
@@ -301,6 +313,8 @@
         title: "Amaryllis Duet",
         price: "$1,040",
         dimensions: "13 × 16 IN",
+        widthIn: 13,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -312,6 +326,8 @@
         title: "Orchid Trio",
         price: "$825",
         dimensions: "11 × 15 IN",
+        widthIn: 11,
+        heightIn: 15,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -323,6 +339,8 @@
         title: "Magenta Orchids",
         price: "$900",
         dimensions: "12 × 15 IN",
+        widthIn: 12,
+        heightIn: 15,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -334,6 +352,8 @@
         title: "Peruvian Lily",
         price: "$1,040",
         dimensions: "13 × 16 IN",
+        widthIn: 13,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -345,6 +365,8 @@
         title: "Through the Aspens",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -356,6 +378,8 @@
         title: "The Canyon Path",
         price: "$480",
         dimensions: "8 × 10 IN",
+        widthIn: 8,
+        heightIn: 10,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -367,6 +391,8 @@
         title: "Mirror Lake",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -378,6 +404,8 @@
         title: "The Grand Tetons",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -389,6 +417,8 @@
         title: "Storm Coming",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -400,6 +430,8 @@
         title: "The Old Juniper",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -411,6 +443,8 @@
         title: "Juniper Vista",
         price: "$924",
         dimensions: "11 × 14 IN",
+        widthIn: 11,
+        heightIn: 14,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -422,6 +456,8 @@
         title: "Dusk at Superstition Mountain",
         price: "$4,320",
         dimensions: "24 × 36 IN",
+        widthIn: 24,
+        heightIn: 36,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -433,6 +469,8 @@
         title: "Golden Slipper",
         price: "$720",
         dimensions: "12 × 12 IN",
+        widthIn: 12,
+        heightIn: 12,
         framed: true,
         orientation: "Square",
         sold: false,
@@ -444,6 +482,8 @@
         title: "The Pine Path",
         price: "$1,920",
         dimensions: "16 × 20 IN",
+        widthIn: 16,
+        heightIn: 20,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -455,6 +495,8 @@
         title: "Left Behind",
         price: "$864",
         dimensions: "12 × 12 IN",
+        widthIn: 12,
+        heightIn: 12,
         framed: true,
         orientation: "Square",
         sold: false,
@@ -466,6 +508,8 @@
         title: "Big Boulder Trail",
         price: "$1,920",
         dimensions: "16 × 20 IN",
+        widthIn: 16,
+        heightIn: 20,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -477,6 +521,8 @@
         title: "River Reflections",
         price: "$864",
         dimensions: "12 × 18 IN",
+        widthIn: 12,
+        heightIn: 18,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -488,6 +534,8 @@
         title: "Smoky Mountain Overlook",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -499,6 +547,8 @@
         title: "Sunlit Path",
         price: "$1,152",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -510,6 +560,8 @@
         title: "Sunset Creek",
         price: "$616",
         dimensions: "11 × 14 IN",
+        widthIn: 11,
+        heightIn: 14,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -521,6 +573,8 @@
         title: "Canyon River",
         price: "$960",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -532,6 +586,8 @@
         title: "Autumn River",
         price: "$770",
         dimensions: "11 × 14 IN",
+        widthIn: 11,
+        heightIn: 14,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -543,6 +599,8 @@
         title: "Kentucky Laurel",
         price: "$960",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -554,6 +612,8 @@
         title: "Twisted Pine",
         price: "$924",
         dimensions: "11 × 14 IN",
+        widthIn: 11,
+        heightIn: 14,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -565,6 +625,8 @@
         title: "Bare Tree Trail",
         price: "$1,080",
         dimensions: "12 × 15 IN",
+        widthIn: 12,
+        heightIn: 15,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -576,6 +638,8 @@
         title: "Birch Tree Trail",
         price: "$1,176",
         dimensions: "14 × 14 IN",
+        widthIn: 14,
+        heightIn: 14,
         framed: true,
         orientation: "Square",
         sold: true,
@@ -587,6 +651,8 @@
         title: "Ghost Gum Tree Path",
         price: "$924",
         dimensions: "11 × 14 IN",
+        widthIn: 11,
+        heightIn: 14,
         framed: true,
         orientation: "Portrait",
         sold: true,
@@ -598,6 +664,8 @@
         title: "Billowing Storm",
         price: "$3,600",
         dimensions: "24 × 30 IN",
+        widthIn: 24,
+        heightIn: 30,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -609,6 +677,8 @@
         title: "Country Sunset",
         price: "$576",
         dimensions: "12 × 12 IN",
+        widthIn: 12,
+        heightIn: 12,
         framed: true,
         orientation: "Square",
         sold: false,
@@ -620,6 +690,8 @@
         title: "Desert Sparkle",
         price: "$4,320",
         dimensions: "24 × 36 IN",
+        widthIn: 24,
+        heightIn: 36,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -631,6 +703,8 @@
         title: "Leaning Sycamore",
         price: "$576",
         dimensions: "12 × 12 IN",
+        widthIn: 12,
+        heightIn: 12,
         framed: true,
         orientation: "Square",
         sold: false,
@@ -642,6 +716,8 @@
         title: "Mount Rhododendrons",
         price: "$768",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -653,6 +729,8 @@
         title: "Red Rock Cliffs",
         price: "$4,320",
         dimensions: "24 × 36 IN",
+        widthIn: 24,
+        heightIn: 36,
         framed: false,
         orientation: "Portrait",
         sold: false,
@@ -664,6 +742,8 @@
         title: "Study in Blue and Green",
         price: "$320",
         dimensions: "8 × 10 IN",
+        widthIn: 8,
+        heightIn: 10,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -675,6 +755,8 @@
         title: "Superstition Study",
         price: "$320",
         dimensions: "8 × 10 IN",
+        widthIn: 8,
+        heightIn: 10,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -686,6 +768,8 @@
         title: "White Water Cliffs",
         price: "$960",
         dimensions: "12 × 16 IN",
+        widthIn: 12,
+        heightIn: 16,
         framed: true,
         orientation: "Portrait",
         sold: false,
@@ -694,38 +778,7 @@
       }
     ];
 
-    // =========================================================================
-    // REAL-WORLD PROPORTIONAL SCALING (EXACT 1:1 INCH RATIO + SCALER)
-    // =========================================================================
-    function parseRealDimensions(painting) {
-      const dims = painting.dimensions || '';
-      const match = dims.match(/(\d+(?:\.\d+)?)\s*[×xX*]\s*(\d+(?:\.\d+)?)/);
-      let a = match ? parseFloat(match[1]) : 12;
-      let b = match ? parseFloat(match[2]) : 16;
-      const orient = (painting.orientation || 'Portrait').toLowerCase();
-
-      // Ensure widthIn and heightIn match the stated orientation
-      let widthIn = a;
-      let heightIn = b;
-      if (orient === 'landscape' && a < b) {
-        widthIn = b;
-        heightIn = a;
-      } else if (orient === 'portrait' && a > b) {
-        widthIn = b;
-        heightIn = a;
-      }
-      return { widthIn, heightIn, areaIn: widthIn * heightIn };
-    }
-
-    const paintings = ARTWORKS.map((work) => ({
-      ...work,
-      ...parseRealDimensions(work)
-    }));
-
-    const MAX_REAL_DIMENSION_IN = Math.max(
-      ...paintings.map((p) => Math.max(p.widthIn, p.heightIn)),
-      36
-    );
+    const paintings = ARTWORKS.map((work) => ({ ...work }));
 
     let state = {
       view: 'about',
@@ -799,12 +852,13 @@
     }
 
     // =========================================================================
-    // STRAIGHT IMAGE COMPONENT (NO DIGITAL FRAMES, SCALED BY REAL INCHES)
+    // TRUE REAL-WORLD PIXEL SCALING (NO DIGITAL FRAMES)
     // =========================================================================
-    function getProportionalWidthStyle(painting, mode) {
-      if (mode !== 'grid') return 'width: 100%;';
-      const scaledWidthPct = (painting.widthIn / MAX_REAL_DIMENSION_IN) * 100 * GALLERY_IMAGE_SCALER;
-      return `width: ${scaledWidthPct.toFixed(4)}%;`;
+    function getScaledPixelDimensions(painting) {
+      const ppi = BASE_PIXELS_PER_INCH * GALLERY_IMAGE_SCALER;
+      const widthPx = Math.round(painting.widthIn * ppi);
+      const heightPx = Math.round(painting.heightIn * ppi);
+      return { widthPx, heightPx };
     }
 
     function handleArtworkImageLoad(img) {
@@ -816,17 +870,24 @@
 
     function renderStraightArtwork(painting, mode = 'grid', isPriority = false) {
       const hasImage = painting.imageUrl && painting.imageUrl.trim() !== '';
-      const aspectStyle = `aspect-ratio: ${painting.widthIn} / ${painting.heightIn};`;
-      const wrapperWidthStyle = getProportionalWidthStyle(painting, mode);
+      const { widthPx, heightPx } = getScaledPixelDimensions(painting);
       const loadingAttr = isPriority ? 'eager' : 'lazy';
       const priorityAttr = isPriority ? 'fetchpriority="high"' : '';
 
+      // In the gallery grid, both width and height are set in exact pixels from
+      // the painting's real-world inches * BASE_PIXELS_PER_INCH * GALLERY_IMAGE_SCALER.
+      // Every 12" dimension = 120px (at 1.0), every 36" dimension = 360px (at 1.0).
+      const boxStyle =
+        mode === 'grid'
+          ? `width: ${widthPx}px; height: ${heightPx}px; max-width: 100%;`
+          : `width: 100%; aspect-ratio: ${painting.widthIn} / ${painting.heightIn};`;
+
       return `
-        <div style="${wrapperWidthStyle}" class="relative mx-auto transition-transform duration-500 ${mode === 'grid' ? 'group-hover:-translate-y-0.5' : ''}">
+        <div style="${boxStyle}" class="relative mx-auto transition-transform duration-500 ${mode === 'grid' ? 'group-hover:-translate-y-0.5' : ''}">
           ${
             hasImage
               ? `
-                <div style="${aspectStyle}" class="img-placeholder w-full bg-linen/80 animate-pulse"></div>
+                <div class="img-placeholder w-full h-full bg-linen/80 animate-pulse"></div>
                 <img
                   src="${escapeHtml(painting.imageUrl)}"
                   alt="${escapeHtml(painting.title)}"
@@ -835,14 +896,14 @@
                   ${priorityAttr}
                   onload="handleArtworkImageLoad(this)"
                   onerror="this.style.display='none'; if(this.previousElementSibling) this.previousElementSibling.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  class="artwork-img block w-full h-auto"
+                  class="artwork-img block w-full h-full object-contain"
                 />
-                <div style="display:none; ${aspectStyle}" class="canvas-surface w-full flex-col items-center justify-center text-center p-2">
+                <div style="display:none;" class="canvas-surface w-full h-full flex-col items-center justify-center text-center p-2">
                   ${renderNoImageFallback(painting)}
                 </div>
               `
               : `
-                <div style="${aspectStyle}" class="canvas-surface w-full flex flex-col items-center justify-center text-center p-2">
+                <div class="canvas-surface w-full h-full flex flex-col items-center justify-center text-center p-2">
                   ${renderNoImageFallback(painting)}
                 </div>
               `
@@ -851,7 +912,7 @@
           ${
             painting.sold
               ? `
-                <div class="absolute top-2 left-2 z-10 bg-espresso text-alabaster text-[9px] uppercase tracking-[0.2em] font-semibold px-2 py-0.5 shadow-md">
+                <div class="absolute top-2 left-2 z-10 bg-espresso text-alabaster text-[9px] uppercase tracking-[0.2em] font-semibold px-2 py-0.5">
                   Sold
                 </div>
               `
@@ -941,38 +1002,42 @@
       const worksHtml = paintings
         .map((painting, idx) => {
           const isAboveFold = idx < 6;
+          const { widthPx } = getScaledPixelDimensions(painting);
+          // Card width matches the painting's scaled width (with a small floor so captions stay readable)
+          const cardMinWidth = Math.max(widthPx, 160);
+
           return `
             <article
               onclick="navigateTo('detail', { paintingId: '${painting.id}' })"
+              style="width: ${cardMinWidth}px; max-width: 100%;"
               class="reveal-item group cursor-pointer flex flex-col justify-end"
-              style="transition-delay: ${(idx % 3) * 60}ms"
             >
-              <!-- Wall Stage: bottom-aligned so every 12" and 36" dimension compares at exact 1:3 scale -->
+              <!-- Wall Stage: bottom-aligned so every 12" and 36" dimension compares at exact 1:3 pixel scale -->
               <div class="w-full flex items-end justify-center pb-2">
                 ${renderStraightArtwork(painting, 'grid', isAboveFold)}
               </div>
 
               <!-- Artwork Caption & Price / Sold -->
-              <div class="pt-4 pb-2 flex items-start justify-between gap-3 border-b border-sand/80 group-hover:border-terracotta/50 transition-colors">
+              <div class="pt-3 pb-2 flex items-start justify-between gap-2 border-b border-sand/80 group-hover:border-terracotta/50 transition-colors">
                 <div>
-                  <h2 class="font-serif text-xl sm:text-2xl font-medium text-espresso group-hover:text-terracotta transition-colors leading-snug">
+                  <h2 class="font-serif text-lg sm:text-xl font-medium text-espresso group-hover:text-terracotta transition-colors leading-snug">
                     ${escapeHtml(painting.title)}
                   </h2>
-                  <p class="text-xs text-taupe tracking-wide mt-1">
+                  <p class="text-[11px] text-taupe tracking-wide mt-0.5">
                     Original Oil &middot; ${escapeHtml(painting.dimensions)} &middot; ${painting.framed ? 'Framed' : 'Unframed'}
                   </p>
                 </div>
                 ${
                   painting.sold
-                    ? `<div class="shrink-0 flex items-center gap-1.5">
-                        <span class="font-sans text-sm sm:text-base font-semibold text-espresso/70 bg-linen px-2.5 py-1 border border-sand">
+                    ? `<div class="shrink-0 flex items-center gap-1">
+                        <span class="font-sans text-xs sm:text-sm font-semibold text-espresso/70 bg-linen px-2 py-0.5 border border-sand">
                           ${escapeHtml(painting.price)}
                         </span>
-                        <span class="font-sans text-[11px] uppercase tracking-[0.16em] font-semibold text-alabaster bg-espresso px-2.5 py-1.5 border border-espresso">
+                        <span class="font-sans text-[10px] uppercase tracking-[0.16em] font-semibold text-alabaster bg-espresso px-2 py-1 border border-espresso">
                           Sold
                         </span>
                       </div>`
-                    : `<span class="shrink-0 font-sans text-sm sm:text-base font-semibold text-espresso bg-linen group-hover:bg-terracotta group-hover:text-espresso px-3 py-1 border border-sand group-hover:border-terracotta transition-colors duration-300">
+                    : `<span class="shrink-0 font-sans text-xs sm:text-sm font-semibold text-espresso bg-linen group-hover:bg-terracotta group-hover:text-espresso px-2.5 py-0.5 border border-sand group-hover:border-terracotta transition-colors duration-300">
                         ${escapeHtml(painting.price)}
                       </span>`
                 }
@@ -998,16 +1063,16 @@
                 </div>
                 <div class="lg:col-span-5 lg:pb-1">
                   <p class="text-taupe text-sm sm:text-base leading-relaxed border-l-2 border-gold pl-4">
-                    Original oil paintings by Rick H. Jones, displayed to exact real-world inch proportions. Select any work below to read its story.
+                    Original oil paintings by Rick H. Jones, displayed to true relative scale. Select any work below to read its story.
                   </p>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- Curated Gallery Grid -->
+          <!-- Curated Gallery Wall (Flex-wrap aligned along the bottom edge so true physical sizes sit side-by-side) -->
           <section class="max-w-7xl mx-auto px-5 sm:px-10 py-14 sm:py-20">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16 items-end">
+            <div class="flex flex-wrap items-end justify-center gap-x-10 gap-y-16">
               ${worksHtml}
             </div>
           </section>
@@ -1249,7 +1314,7 @@
                 <div class="mb-10 bg-sageLight text-espresso p-5 sm:p-6 border-l-4 border-terracotta shadow-gallery flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div class="flex items-center gap-4">
                     <div class="w-12 h-14 shrink-0 flex items-center justify-center text-[9px] uppercase tracking-wider text-espresso font-semibold overflow-hidden">
-                      ${selected.imageUrl ? `<img src="${escapeHtml(selected.imageUrl)}" alt="" loading="eager" decoding="async" class="w-full h-full object-cover" />` : 'Oil'}
+                      ${selected.imageUrl ? `<img src="${escapeHtml(selected.imageUrl)}" alt="" loading="eager" decoding="async" class="w-full h-full object-contain" />` : 'Oil'}
                     </div>
                     <div>
                       <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold block">
