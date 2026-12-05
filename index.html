@@ -135,7 +135,7 @@
     <div class="max-w-7xl mx-auto px-5 sm:px-10 h-20 sm:h-24 flex items-center justify-between">
       <!-- Brand Identity -->
       <button onclick="navigateTo('about')" class="flex items-center gap-3.5 text-left group focus:outline-none">
-        <span class="w-11 h-11 rounded-full bg-sageLight text-espresso font-serif text-base tracking-wider flex items-center justify-center border border-gold/40 group-hover:bg-terracotta transition-colors duration-300">
+        <span class="w-11 h-11 rounded-full bg-sageLight text-espresso font-serif text-base font-medium tracking-wider flex items-center justify-center border border-gold/40 group-hover:bg-terracotta transition-colors duration-300">
           RHJ
         </span>
         <span class="font-serif text-2xl sm:text-[28px] font-semibold tracking-[0.06em] text-espresso block leading-none group-hover:text-terracotta transition-colors">
@@ -145,13 +145,13 @@
 
       <!-- Public Navigation -->
       <nav class="flex items-center gap-6 sm:gap-10">
-        <button id="nav-about" onclick="navigateTo('about')" class="nav-underline text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
+        <button id="nav-about" onclick="navigateTo('about')" class="nav-underline font-sans text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
           About
         </button>
-        <button id="nav-gallery" onclick="navigateTo('gallery')" class="nav-underline text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
+        <button id="nav-gallery" onclick="navigateTo('gallery')" class="nav-underline font-sans text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
           Gallery
         </button>
-        <button id="nav-contact" onclick="navigateTo('contact')" class="nav-underline text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
+        <button id="nav-contact" onclick="navigateTo('contact')" class="nav-underline font-sans text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
           Contact
         </button>
       </nav>
@@ -166,17 +166,17 @@
     <div class="max-w-7xl mx-auto px-5 sm:px-10 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="flex items-center gap-3">
         <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-        <span class="font-serif text-2xl tracking-[0.06em] text-espresso">RICK H. JONES</span>
+        <span class="font-serif text-2xl font-medium tracking-[0.06em] text-espresso">RICK H. JONES</span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-6 sm:gap-8 text-xs uppercase tracking-[0.18em]">
+      <div class="flex flex-wrap items-center gap-6 sm:gap-8 font-sans text-xs uppercase tracking-[0.18em] font-medium">
         <button onclick="navigateTo('about')" class="text-espresso/75 hover:text-gold transition-colors">About</button>
         <button onclick="navigateTo('gallery')" class="text-espresso/75 hover:text-gold transition-colors">Gallery</button>
         <button onclick="navigateTo('contact')" class="text-espresso/75 hover:text-gold transition-colors">Contact</button>
       </div>
     </div>
     <div class="border-t border-sand/30 py-5 px-5 sm:px-10">
-      <div class="max-w-7xl mx-auto text-xs text-espresso/55">
+      <div class="max-w-7xl mx-auto font-sans text-xs text-espresso/55">
         <span>&copy; 2026 Rick H. Jones. All artworks &amp; rights reserved.</span>
       </div>
     </div>
@@ -184,13 +184,8 @@
 
   <script>
     // =========================================================================
-    // 0. GALLERY SCALER & FEATURE FLAGS — EDIT SCALER HERE
+    // 0. GALLERY SCALER & FEATURE FLAGS
     // =========================================================================
-    // GALLERY_IMAGE_SCALER controls the real-world pixel scale across ALL images:
-    //   1.0 = 100% (10 pixels per real-world inch -> 12" = 120px, 36" = 360px)
-    //   1.5 = 150% (15 pixels per real-world inch -> 12" = 180px, 36" = 540px)
-    //   0.8 = 80%  ( 8 pixels per real-world inch -> 12" =  96px, 36" = 288px)
-    // Every 12" edge is identical in pixels; every 36" edge is strictly 3x of 12".
     const GALLERY_IMAGE_SCALER = 3.0;
     const BASE_PIXELS_PER_INCH = 10;
 
@@ -212,7 +207,8 @@
     const CONTACT_INFO = {
       phoneDisplay: '(513) 405-8873',
       phoneRaw: '+15134058873',
-      email: 'rickhjonespaintings@gmail.com'
+      email: 'rickhjonespaintings@gmail.com',
+      location: 'Phoenix, Arizona'
     };
 
     // =========================================================================
@@ -227,11 +223,10 @@
     };
 
     // =========================================================================
-    // 3. ARTWORKS LIST (ORIGINAL OIL PAINTINGS WITH EXPLICIT REAL-WORLD SIZE)
+    // 3. ARTWORKS LIST (ORIGINAL OIL PAINTINGS — NO RJ IDs)
     // =========================================================================
     const ARTWORKS = [
       {
-        id: "rj001",
         title: "Desert Lanterns",
         price: "$400",
         dimensions: "10 x 8",
@@ -244,7 +239,6 @@
         story: "Desert sunset, saguaros silhouetted, glowing cholla in front. Signed \"RH Jones 24\"."
       },
       {
-        id: "rj002",
         title: "Saguaro Sentinel",
         price: "$1,152",
         dimensions: "16 × 12",
@@ -257,7 +251,6 @@
         story: "Single tall saguaro against a blazing orange and purple sky, purple ground. Signed \"RH Jones 25\"."
       },
       {
-        id: "rj003",
         title: "Superstition Trail",
         price: "$770",
         dimensions: "11 × 14",
@@ -270,7 +263,6 @@
         story: "Green canopy, blue stream, paw prints in the sand. Signed \"RH Jones 24\"."
       },
       {
-        id: "rj004",
         title: "Window to the Sky",
         price: "$924",
         dimensions: "11 × 14",
@@ -283,7 +275,6 @@
         story: "Red rock arch framing blue sky, twisted bleached dead wood in front."
       },
       {
-        id: "rj005",
         title: "Rays Over the Valley",
         price: "$1,152",
         dimensions: "16 × 12",
@@ -296,7 +287,6 @@
         story: "Framed sunset, sunbeams bursting through clouds over dark mountains and the Valley below. Signed \"RH Jones 24\"."
       },
       {
-        id: "rj006",
         title: "Sunset on Camelback",
         price: "$2,160",
         dimensions: "12 × 36",
@@ -309,7 +299,6 @@
         story: "Wide panorama of Camelback Mountain, big red peak glowing at sunset, ranges fading on both sides."
       },
       {
-        id: "rj007",
         title: "Amaryllis Duet",
         price: "$1,040",
         dimensions: "16 × 13",
@@ -322,7 +311,6 @@
         story: "Two large red amaryllis blooms close up, black frame. Signed \"RH Jones\"."
       },
       {
-        id: "rj008",
         title: "Orchid Trio",
         price: "$825",
         dimensions: "11 × 15",
@@ -335,7 +323,6 @@
         story: "Three pink orchid blooms on a diagonal stem, black frame, dark green background."
       },
       {
-        id: "rj009",
         title: "Magenta Orchids",
         price: "$900",
         dimensions: "12 × 15",
@@ -348,7 +335,6 @@
         story: "Cluster of magenta orchid blooms, black frame. Signed \"RH Jones\"."
       },
       {
-        id: "rj010",
         title: "Peruvian Lily",
         price: "$1,040",
         dimensions: "13 × 16",
@@ -361,7 +347,6 @@
         story: "Speckled yellow-pink alstroemeria (Peruvian lily) blooms, black frame, dark green background."
       },
       {
-        id: "rj011",
         title: "Through the Aspens",
         price: "$1,152",
         dimensions: "12 × 16",
@@ -374,7 +359,6 @@
         story: "White-barked aspens framing a cabin and blue mountains, black frame."
       },
       {
-        id: "rj012",
         title: "The Canyon Path",
         price: "$480",
         dimensions: "10 × 8",
@@ -387,7 +371,6 @@
         story: "Red-rock canyon, trail through green vegetation. Signed '25."
       },
       {
-        id: "rj013",
         title: "Mirror Lake",
         price: "$1,152",
         dimensions: "16 x 12",
@@ -400,7 +383,6 @@
         story: "Lake seen through tall pine trunks, mirror reflection, evergreen far shore, rocky outcrop."
       },
       {
-        id: "rj014",
         title: "The Grand Tetons",
         price: "$1,152",
         dimensions: "16 × 12",
@@ -413,7 +395,6 @@
         story: "Jagged peaks, big clouds, golden foothills, pine forest."
       },
       {
-        id: "rj015",
         title: "Storm Coming",
         price: "$1,152",
         dimensions: "12 × 16",
@@ -426,7 +407,6 @@
         story: "Dirt road through a green meadow, trees, towering storm clouds. Signed '24."
       },
       {
-        id: "rj017",
         title: "The Old Juniper",
         price: "$1,152",
         dimensions: "12 × 16",
@@ -439,7 +419,6 @@
         story: "Gnarled juniper, twisted trunk and roots, red rock formations, blue sky. Signed '24."
       },
       {
-        id: "rj018",
         title: "Juniper Vista",
         price: "$924",
         dimensions: "14 × 11",
@@ -452,7 +431,6 @@
         story: "Twisted juniper with green canopy over red boulders, canyon vista with mesas behind. Signed '24."
       },
       {
-        id: "rj020",
         title: "Dusk at Superstition Mountain",
         price: "$4,320",
         dimensions: "36 × 24",
@@ -465,7 +443,6 @@
         story: "Larger piece, more desert, smaller mountain view. 24x36, '24."
       },
       {
-        id: "rj021",
         title: "Golden Slipper",
         price: "$720",
         dimensions: "12 × 12",
@@ -478,7 +455,6 @@
         story: "Single yellow lady's slipper orchid, orange pouch, ruffled yellow petals, green leaves, dark background, black frame. Signed \"RH Jones\"."
       },
       {
-        id: "rj022",
         title: "The Pine Path",
         price: "$1,920",
         dimensions: "20 x 16",
@@ -491,7 +467,6 @@
         story: "Forest trail, tall pines framing a sunlit path, ferns along the edges, black frame."
       },
       {
-        id: "rj023",
         title: "Left Behind",
         price: "$864",
         dimensions: "12 × 12",
@@ -504,7 +479,6 @@
         story: "Abandoned house in Canada, framed."
       },
       {
-        id: "rj024",
         title: "Big Boulder Trail",
         price: "$1,920",
         dimensions: "20 x 16",
@@ -517,7 +491,6 @@
         story: "Forest trail through green woods with a large boulder on the right, white frame."
       },
       {
-        id: "rj025",
         title: "River Reflections",
         price: "$864",
         dimensions: "18 × 12",
@@ -530,7 +503,6 @@
         story: "Still river with mirror reflections of trees, mountains and clouds, green banks, white frame. Signed \"RH Jones 17\"."
       },
       {
-        id: "rj026",
         title: "Smoky Mountain Overlook",
         price: "$1,152",
         dimensions: "16 × 12",
@@ -543,7 +515,6 @@
         story: "Layered green mountain ridges fading into the distance, overhanging branch with green leaves and red blossoms across the top, cloudy sky, black frame. Signed \"RH Jones 20\"."
       },
       {
-        id: "rj027",
         title: "Sunlit Path",
         price: "$1,152",
         dimensions: "16 × 12",
@@ -556,7 +527,6 @@
         story: "Forest road through tall trees with sunbeams cutting through the canopy onto the road, bright clearing ahead."
       },
       {
-        id: "rj028",
         title: "Sunset Creek",
         price: "$616",
         dimensions: "11 × 14",
@@ -569,7 +539,6 @@
         story: "Creek winding through a green meadow at sunset, orange sky reflected in the water, trees framing both sides, distant mountains. Signed \"RH Jones 24\"."
       },
       {
-        id: "rj029",
         title: "Canyon River",
         price: "$960",
         dimensions: "16 × 12",
@@ -582,7 +551,6 @@
         story: "Rocky river running through a green valley toward sunlit red-rock peaks, lush green trees. Signed \"RH Jones\"."
       },
       {
-        id: "rj030",
         title: "Autumn River",
         price: "$770",
         dimensions: "14 × 11",
@@ -595,7 +563,6 @@
         story: "Autumn scene, river rapids on the left, big gnarled trunk with a burst of orange-gold leaves, fall color throughout, rocks along the bank. Signed \"RH Jones\"."
       },
       {
-        id: "rj031",
         title: "Kentucky Laurel",
         price: "$960",
         dimensions: "16 × 12",
@@ -608,7 +575,6 @@
         story: "Rocky mountain overlook, white-gray rock, green mountain laurel bushes in the foreground, red autumn trees, valley below. Signed \"RH Jones 18\"."
       },
       {
-        id: "rj032",
         title: "Twisted Pine",
         price: "$924",
         dimensions: "11 × 14",
@@ -621,7 +587,6 @@
         story: "Rocky red-dirt trail through wildflowers and rocks, tall pines, blue mountain ridges in the distance, cloudy sky; gnarled twisted pine trunk on the right. Signed \"RH Jones 24\"."
       },
       {
-        id: "rj033",
         title: "Bare Tree Trail",
         price: "$1,080",
         dimensions: "15 × 12",
@@ -634,7 +599,6 @@
         story: "Forest with bare leafless trees, mossy green forest floor, winding trail, bent bare trunk arching over the trail, blue sky, black frame. Signed \"RH Jones 21\"."
       },
       {
-        id: "rj034",
         title: "Birch Tree Trail",
         price: "$1,176",
         dimensions: "14 × 14",
@@ -647,7 +611,6 @@
         story: "Birch forest trail, sunlit path through white-barked birch trees, bright green and yellow foliage. Signed \"RH Jones 18\"."
       },
       {
-        id: "rj035",
         title: "Ghost Gum Tree Path",
         price: "$924",
         dimensions: "14 × 11",
@@ -660,7 +623,6 @@
         story: "Gnarled pale ghost gum trees framing a rocky path through green grass, blue sky. Signed \"RH Jones 19\"."
       },
       {
-        id: "rj036",
         title: "Billowing Storm",
         price: "$3,600",
         dimensions: "30 × 24",
@@ -673,7 +635,6 @@
         story: "A towering billowing storm cloud over a red desert mountain, bright blue sky, green valley below and a rocky cactus-covered slope at left. Signed 'RH Jones 24'."
       },
       {
-        id: "rj037",
         title: "Country Sunset",
         price: "$576",
         dimensions: "12 × 12",
@@ -686,7 +647,6 @@
         story: "A weathered old barn under a blazing red-orange sunset sky, green fields and yellow wildflowers in the foreground."
       },
       {
-        id: "rj038",
         title: "Desert Sparkle",
         price: "$4,320",
         dimensions: "36 x 24",
@@ -699,7 +659,6 @@
         story: "A desert sunset bursting over a distant mountain, tall saguaro in the foreground, pink sand and vivid purple clouds."
       },
       {
-        id: "rj039",
         title: "Leaning Sycamore",
         price: "$576",
         dimensions: "12 × 12",
@@ -712,8 +671,7 @@
         story: "A leaning sycamore over a still pond, trees and blue sky mirrored in the water, lush green woods around."
       },
       {
-        id: "rj040",
-        title: "Mount Rhododendrons",
+        title: "Mountain Rhododendron",
         price: "$768",
         dimensions: "16 x 12",
         widthIn: 16,
@@ -725,7 +683,6 @@
         story: "Pink rhododendron blooms and wildflowers in a mountain meadow, forested slopes rising under a bright blue sky. Signed 'RH Jones 18'."
       },
       {
-        id: "rj041",
         title: "Red Rock Cliffs",
         price: "$4,320",
         dimensions: "36 × 24",
@@ -738,7 +695,6 @@
         story: "Towering red rock cliffs under a bright blue sky, desert floor dotted with saguaros and shrubs. Signed 'RH Jones 20'."
       },
       {
-        id: "rj042",
         title: "Study in Blue and Green",
         price: "$320",
         dimensions: "10 x 8",
@@ -751,7 +707,6 @@
         story: "Layers of blue sky and green forested hills, white clouds drifting over the ridges."
       },
       {
-        id: "rj043",
         title: "Superstition Study",
         price: "$320",
         dimensions: "10 x 8",
@@ -764,7 +719,6 @@
         story: "Rugged orange-red Superstition Mountains under a blue sky, green desert foreground with a saguaro. Signed 'RH Jones 20'."
       },
       {
-        id: "rj044",
         title: "White Water Cliffs",
         price: "$960",
         dimensions: "12 × 16",
@@ -778,11 +732,25 @@
       }
     ];
 
-    const paintings = ARTWORKS.map((work) => ({ ...work }));
+    // Group paintings cleanly by orientation/scale so uniform rows align naturally
+    // without leaving tiny isolated paintings alone on a row
+    const orientationOrder = { Landscape: 1, Square: 2, Portrait: 3 };
+    const paintings = ARTWORKS
+      .map((work, originalIndex) => ({
+        ...work,
+        _index: originalIndex,
+        _area: work.widthIn * work.heightIn
+      }))
+      .sort((a, b) => {
+        const oDiff = (orientationOrder[a.orientation] || 9) - (orientationOrder[b.orientation] || 9);
+        if (oDiff !== 0) return oDiff;
+        if (b._area !== a._area) return b._area - a._area;
+        return a._index - b._index;
+      });
 
     let state = {
       view: 'about',
-      selectedPaintingId: null,
+      selectedPaintingTitle: null,
       inquiryPainting: null
     };
 
@@ -796,13 +764,21 @@
         .replace(/'/g, '&#039;');
     }
 
+    function encodeParam(str) {
+      return encodeURIComponent(String(str));
+    }
+
+    function openPaintingDetail(encodedTitle) {
+      navigateTo('detail', { paintingTitle: decodeURIComponent(encodedTitle) });
+    }
+
     // =========================================================================
     // ROUTING & SCROLL REVEAL
     // =========================================================================
     function navigateTo(view, opts = {}) {
       state.view = view;
-      if (opts.paintingId !== undefined) {
-        state.selectedPaintingId = opts.paintingId;
+      if (opts.paintingTitle !== undefined) {
+        state.selectedPaintingTitle = opts.paintingTitle;
       }
       if (opts.inquiryPainting !== undefined) {
         state.inquiryPainting = opts.inquiryPainting;
@@ -852,13 +828,13 @@
     }
 
     // =========================================================================
-    // TRUE REAL-WORLD PIXEL SCALING (NO DIGITAL FRAMES)
+    // TRUE RELATIVE ARTWORK RENDERER INSIDE UNIFORM GRID CELLS
     // =========================================================================
-    function getScaledPixelDimensions(painting) {
-      const ppi = BASE_PIXELS_PER_INCH * GALLERY_IMAGE_SCALER;
-      const widthPx = Math.round(painting.widthIn * ppi);
-      const heightPx = Math.round(painting.heightIn * ppi);
-      return { widthPx, heightPx };
+    function getRelativeScalePercent(painting) {
+      // Max real-world width in collection is 36"; scale relative width cleanly inside uniform grid cells
+      // while clamping minimum visual presence so smaller studies remain crisp and legible
+      const rawPct = (painting.widthIn / 36) * 100;
+      return Math.max(54, Math.min(100, Math.round(rawPct)));
     }
 
     function handleArtworkImageLoad(img) {
@@ -870,20 +846,17 @@
 
     function renderStraightArtwork(painting, mode = 'grid', isPriority = false) {
       const hasImage = painting.imageUrl && painting.imageUrl.trim() !== '';
-      const { widthPx, heightPx } = getScaledPixelDimensions(painting);
       const loadingAttr = isPriority ? 'eager' : 'lazy';
       const priorityAttr = isPriority ? 'fetchpriority="high"' : '';
+      const widthPct = getRelativeScalePercent(painting);
 
-      // In the gallery grid, both width and height are set in exact pixels from
-      // the painting's real-world inches * BASE_PIXELS_PER_INCH * GALLERY_IMAGE_SCALER.
-      // Every 12" dimension = 120px (at 1.0), every 36" dimension = 360px (at 1.0).
       const boxStyle =
         mode === 'grid'
-          ? `width: ${widthPx}px; height: ${heightPx}px; max-width: 100%;`
+          ? `width: ${widthPct}%; aspect-ratio: ${painting.widthIn} / ${painting.heightIn}; max-height: 260px;`
           : `width: 100%; aspect-ratio: ${painting.widthIn} / ${painting.heightIn};`;
 
       return `
-        <div style="${boxStyle}" class="relative mx-auto transition-transform duration-500 ${mode === 'grid' ? 'group-hover:-translate-y-0.5' : ''}">
+        <div style="${boxStyle}" class="relative mx-auto transition-transform duration-500 ${mode === 'grid' ? 'group-hover:-translate-y-1' : ''}">
           ${
             hasImage
               ? `
@@ -912,7 +885,7 @@
           ${
             painting.sold
               ? `
-                <div class="absolute top-2 left-2 z-10 bg-espresso text-alabaster text-[9px] uppercase tracking-[0.2em] font-semibold px-2 py-0.5">
+                <div class="absolute top-2 left-2 z-10 bg-espresso text-alabaster font-sans text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-0.5">
                   Sold
                 </div>
               `
@@ -925,10 +898,10 @@
     function renderNoImageFallback(painting) {
       return `
         <div class="px-2 py-2 flex flex-col items-center justify-center select-none">
-          <span class="font-serif italic text-xs sm:text-sm text-espresso/85 leading-tight">
+          <span class="font-serif italic text-sm text-espresso/85 leading-tight">
             ${escapeHtml(painting.title)}
           </span>
-          <span class="text-[9px] uppercase tracking-[0.16em] text-taupe mt-1">
+          <span class="font-sans text-[10px] uppercase tracking-[0.16em] text-taupe mt-1">
             ${escapeHtml(painting.dimensions || '12 × 16')}
           </span>
         </div>
@@ -941,13 +914,13 @@
     function renderAboutView() {
       const hasPortrait = ARTIST_PROFILE.portraitUrl && ARTIST_PROFILE.portraitUrl.trim() !== '';
       const bioHtml = ARTIST_PROFILE.bioParagraphs
-        .map((para) => `<p class="text-espresso/80 text-base sm:text-lg leading-relaxed">${escapeHtml(para)}</p>`)
+        .map((para) => `<p class="font-sans text-espresso/80 text-base sm:text-lg leading-relaxed">${escapeHtml(para)}</p>`)
         .join('');
 
       return `
         <div class="view-enter">
-          <section class="bg-sageLight text-espresso border-b border-charcoal">
-            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <section class="bg-sageLight text-espresso border-b border-sand">
+            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <!-- Left: Straight Artist Portrait -->
               <div class="lg:col-span-5">
                 <div class="max-w-md mx-auto">
@@ -968,11 +941,11 @@
 
               <!-- Right: Artist Introduction -->
               <div class="lg:col-span-7 space-y-6">
-                <span class="inline-block px-3.5 py-1.5 bg-terracotta text-espresso text-xs uppercase tracking-[0.22em] font-semibold">
-                  About the Artist
-                </span>
-                <h1 class="font-serif text-4xl sm:text-6xl text-espresso font-normal leading-tight">
+                <span class="inline-block px-3.5 py-1.5 bg-terracotta text-espresso font-sans text-xs uppercase tracking-[0.22em] font-semibold">
                   Rick H. Jones
+                </span>
+                <h1 class="font-serif text-4xl sm:text-6xl text-espresso font-normal leading-[1.08] tracking-tight">
+                  About the Artist
                 </h1>
                 <div class="space-y-4">
                   ${bioHtml}
@@ -980,7 +953,7 @@
                 <div class="pt-2">
                   <button
                     onclick="navigateTo('gallery')"
-                    class="px-8 py-4 bg-terracotta hover:bg-terracottaDark text-espresso text-xs uppercase tracking-[0.22em] font-semibold transition-colors cursor-pointer"
+                    class="px-8 py-4 bg-terracotta hover:bg-terracottaDark text-espresso font-sans text-xs uppercase tracking-[0.22em] font-semibold transition-colors cursor-pointer"
                   >
                     View the Gallery &rarr;
                   </button>
@@ -988,56 +961,50 @@
               </div>
             </div>
           </section>
-
-          <section class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
-          </section>
         </div>
       `;
     }
 
     // =========================================================================
-    // VIEW 2: GALLERY PAGE
+    // VIEW 2: GALLERY PAGE (STRUCTURED UNIFORM GRID)
     // =========================================================================
     function renderGalleryView() {
       const worksHtml = paintings
         .map((painting, idx) => {
           const isAboveFold = idx < 6;
-          const { widthPx } = getScaledPixelDimensions(painting);
-          // Card width matches the painting's scaled width (with a small floor so captions stay readable)
-          const cardMinWidth = Math.max(widthPx, 160);
+          const encodedTitle = encodeParam(painting.title);
 
           return `
             <article
-              onclick="navigateTo('detail', { paintingId: '${painting.id}' })"
-              style="width: ${cardMinWidth}px; max-width: 100%;"
-              class="reveal-item group cursor-pointer flex flex-col justify-end"
+              onclick="openPaintingDetail('${encodedTitle}')"
+              class="reveal-item group cursor-pointer flex flex-col justify-between bg-alabaster border border-sand/80 hover:border-terracotta/60 p-6 transition-colors duration-300"
             >
-              <!-- Wall Stage: bottom-aligned so every 12" and 36" dimension compares at exact 1:3 pixel scale -->
-              <div class="w-full flex items-end justify-center pb-2">
+              <!-- Uniform Artwork Stage -->
+              <div class="w-full h-64 sm:h-72 flex items-center justify-center pb-4">
                 ${renderStraightArtwork(painting, 'grid', isAboveFold)}
               </div>
 
               <!-- Artwork Caption & Price / Sold -->
-              <div class="pt-3 pb-2 flex items-start justify-between gap-2 border-b border-sand/80 group-hover:border-terracotta/50 transition-colors">
+              <div class="pt-4 flex items-start justify-between gap-3 border-t border-sand/80 group-hover:border-terracotta/50 transition-colors">
                 <div>
-                  <h2 class="font-serif text-lg sm:text-xl font-medium text-espresso group-hover:text-terracotta transition-colors leading-snug">
+                  <h2 class="font-serif text-xl sm:text-2xl font-medium text-espresso group-hover:text-terracotta transition-colors leading-snug">
                     ${escapeHtml(painting.title)}
                   </h2>
-                  <p class="text-[11px] text-taupe tracking-wide mt-0.5">
+                  <p class="font-sans text-xs text-taupe tracking-wide mt-1">
                     Original Oil &middot; ${escapeHtml(painting.dimensions)} &middot; ${painting.framed ? 'Framed' : 'Unframed'}
                   </p>
                 </div>
                 ${
                   painting.sold
-                    ? `<div class="shrink-0 flex items-center gap-1">
-                        <span class="font-sans text-xs sm:text-sm font-semibold text-espresso/70 bg-linen px-2 py-0.5 border border-sand">
+                    ? `<div class="shrink-0 flex items-center gap-1.5">
+                        <span class="font-sans text-xs sm:text-sm font-semibold text-espresso/70 bg-linen px-2.5 py-1 border border-sand">
                           ${escapeHtml(painting.price)}
                         </span>
-                        <span class="font-sans text-[10px] uppercase tracking-[0.16em] font-semibold text-alabaster bg-espresso px-2 py-1 border border-espresso">
+                        <span class="font-sans text-[10px] uppercase tracking-[0.18em] font-semibold text-alabaster bg-espresso px-2.5 py-1 border border-espresso">
                           Sold
                         </span>
                       </div>`
-                    : `<span class="shrink-0 font-sans text-xs sm:text-sm font-semibold text-espresso bg-linen group-hover:bg-terracotta group-hover:text-espresso px-2.5 py-0.5 border border-sand group-hover:border-terracotta transition-colors duration-300">
+                    : `<span class="shrink-0 font-sans text-xs sm:text-sm font-semibold text-espresso bg-linen group-hover:bg-terracotta group-hover:text-espresso px-2.5 py-1 border border-sand group-hover:border-terracotta transition-colors duration-300">
                         ${escapeHtml(painting.price)}
                       </span>`
                 }
@@ -1054,7 +1021,7 @@
             <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-28 left-10 w-80 h-80 rounded-full bg-sage/10 blur-3xl pointer-events-none"></div>
 
-            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-14 sm:py-20 relative z-10">
+            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20 relative z-10">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
                 <div class="lg:col-span-7">
                   <h1 class="font-serif text-4xl sm:text-6xl text-espresso font-normal leading-[1.08] tracking-tight">
@@ -1062,7 +1029,7 @@
                   </h1>
                 </div>
                 <div class="lg:col-span-5 lg:pb-1">
-                  <p class="text-taupe text-sm sm:text-base leading-relaxed border-l-2 border-gold pl-4">
+                  <p class="font-sans text-taupe text-sm sm:text-base leading-relaxed border-l-2 border-gold pl-4">
                     Original oil paintings by Rick H. Jones, displayed to true relative scale. Select any work below to read its story.
                   </p>
                 </div>
@@ -1070,22 +1037,22 @@
             </div>
           </section>
 
-          <!-- Curated Gallery Wall (Flex-wrap aligned along the bottom edge so true physical sizes sit side-by-side) -->
-          <section class="max-w-7xl mx-auto px-5 sm:px-10 py-14 sm:py-20">
-            <div class="flex flex-wrap items-end justify-center gap-x-10 gap-y-16">
+          <!-- Uniform Responsive Gallery Grid -->
+          <section class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               ${worksHtml}
             </div>
           </section>
 
           <!-- Slim Bottom Inquiry Banner -->
-          <section class="max-w-7xl mx-auto px-5 sm:px-10 pb-16">
-            <div class="reveal-item bg-sageLight text-espresso px-6 py-5 sm:px-8 sm:py-6 border border-charcoal flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <p class="text-sm sm:text-base text-espresso font-medium">
+          <section class="max-w-7xl mx-auto px-5 sm:px-10 pb-16 sm:pb-20">
+            <div class="reveal-item bg-sageLight text-espresso px-6 py-6 sm:px-8 sm:py-7 border border-sand flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+              <p class="font-sans text-sm sm:text-base text-espresso font-medium">
                 Interested in one or more paintings? All inquiries and sales are handled by the Artist.
               </p>
               <button
                 onclick="navigateTo('contact')"
-                class="shrink-0 px-6 py-3 bg-terracotta hover:bg-terracottaDark text-espresso text-xs uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer"
+                class="shrink-0 px-6 py-3.5 bg-terracotta hover:bg-terracottaDark text-espresso font-sans text-xs uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer"
               >
                 Inquire with Rick &rarr;
               </button>
@@ -1096,14 +1063,16 @@
     }
 
     // =========================================================================
-    // VIEW 3:DIVIDUAL PAINTING DETAIL PAGE
+    // VIEW 3: INDIVIDUAL PAINTING DETAIL PAGE
     // =========================================================================
     function renderDetailView() {
       const painting =
-        paintings.find((p) => p.id === state.selectedPaintingId) ||
+        paintings.find((p) => p.title === state.selectedPaintingTitle) ||
         paintings[0];
 
       if (!painting) return renderGalleryView();
+
+      const encodedTitle = encodeParam(painting.title);
 
       return `
         <div class="view-enter">
@@ -1112,26 +1081,26 @@
             <div class="max-w-7xl mx-auto px-5 sm:px-10 py-4 flex items-center justify-between">
               <button
                 onclick="navigateTo('gallery')"
-                class="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] font-semibold text-espresso hover:text-terracotta transition-colors cursor-pointer"
+                class="inline-flex items-center gap-2.5 font-sans text-xs uppercase tracking-[0.18em] font-semibold text-espresso hover:text-terracotta transition-colors cursor-pointer"
               >
                 <span>&larr;</span>
                 <span>Back to Gallery</span>
               </button>
 
-              <span class="text-xs uppercase tracking-[0.14em] text-taupe">
+              <span class="font-sans text-xs uppercase tracking-[0.18em] text-taupe font-medium">
                 ${painting.sold ? 'Sold' : 'Available'}
               </span>
             </div>
           </div>
 
           <!-- Two-Column Artwork Showcase -->
-          <section class="max-w-7xl mx-auto px-5 sm:px-10 py-12 sm:py-16">
+          <section class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <!-- Left Column: Straight Artwork Image -->
               <div class="lg:col-span-7">
                 <div class="max-w-lg mx-auto">
                   ${renderStraightArtwork(painting, 'detail', true)}
-                  <div class="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-taupe">
+                  <div class="mt-4 flex items-center justify-between font-sans text-xs uppercase tracking-[0.18em] text-taupe">
                     <span>${painting.framed ? 'Framed' : 'Unframed'}</span>
                     <span>${escapeHtml(painting.dimensions)}</span>
                   </div>
@@ -1140,7 +1109,7 @@
 
               <!-- Right Column: Title, Details, Story & Action -->
               <div class="lg:col-span-5 flex flex-col">
-                <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">
+                <div class="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.22em] text-terracotta font-semibold">
                   <span class="w-2 h-2 rounded-full bg-terracotta"></span>
                   <span>Original Oil Painting &middot; Rick H. Jones</span>
                 </div>
@@ -1152,35 +1121,35 @@
                 <!-- Technical Specs Strip -->
                 <div class="mt-6 grid grid-cols-2 gap-4 py-4 border-y border-sand bg-linen/60 px-4">
                   <div>
-                    <span class="block text-[10px] uppercase tracking-[0.2em] text-taupe">Medium</span>
-                    <span class="text-sm font-medium text-espresso mt-0.5 block">Original Oil Painting</span>
+                    <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-taupe">Medium</span>
+                    <span class="font-sans text-sm font-medium text-espresso mt-0.5 block">Original Oil Painting</span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-[0.2em] text-taupe">Dimensions</span>
-                    <span class="text-sm font-medium text-espresso mt-0.5 block">${escapeHtml(painting.dimensions)}</span>
+                    <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-taupe">Dimensions</span>
+                    <span class="font-sans text-sm font-medium text-espresso mt-0.5 block">${escapeHtml(painting.dimensions)}</span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-[0.2em] text-taupe">Presentation</span>
-                    <span class="text-sm font-medium text-espresso mt-0.5 block">${painting.framed ? 'Framed' : 'Unframed'}</span>
+                    <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-taupe">Presentation</span>
+                    <span class="font-sans text-sm font-medium text-espresso mt-0.5 block">${painting.framed ? 'Framed' : 'Unframed'}</span>
                   </div>
                   <div>
-                    <span class="block text-[10px] uppercase tracking-[0.2em] text-taupe">Status</span>
-                    <span class="text-sm font-medium text-espresso mt-0.5 block">${painting.sold ? 'Sold' : 'Available'}</span>
+                    <span class="block font-sans text-[10px] uppercase tracking-[0.2em] text-taupe">Status</span>
+                    <span class="font-sans text-sm font-medium text-espresso mt-0.5 block">${painting.sold ? 'Sold' : 'Available'}</span>
                   </div>
                 </div>
 
                 <!-- Artwork Story -->
                 <div class="mt-6">
-                  <h2 class="text-xs uppercase tracking-[0.2em] text-taupe font-semibold mb-2.5">
+                  <h2 class="font-sans text-xs uppercase tracking-[0.2em] text-taupe font-semibold mb-2.5">
                     Story
                   </h2>
-                  <p class="text-espresso/90 text-base leading-relaxed">
+                  <p class="font-sans text-espresso/90 text-base leading-relaxed">
                     ${escapeHtml(painting.story)}
                   </p>
                 </div>
 
                 <!-- Price / Sold CTA -->
-                <div class="mt-9 pt-7 border-t border-sand">
+                <div class="mt-8 pt-6 border-t border-sand">
                   ${
                     painting.sold
                       ? `
@@ -1188,26 +1157,26 @@
                           <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide">
                             ${escapeHtml(painting.price)}
                           </span>
-                          <span class="text-xs uppercase tracking-[0.22em] font-semibold bg-alabaster/15 px-4 py-2">
+                          <span class="font-sans text-xs uppercase tracking-[0.22em] font-semibold bg-alabaster/15 px-4 py-2">
                             Sold
                           </span>
                         </div>
-                        <p class="text-xs text-taupe mt-3">
+                        <p class="font-sans text-xs text-taupe mt-3">
                           This painting has found its home. Feel free to <button onclick="navigateTo('contact')" class="underline text-espresso hover:text-terracotta cursor-pointer">contact Rick</button> about similar works.
                         </p>
                       `
                       : `
-                        <p class="text-xs text-taupe mb-3">
+                        <p class="font-sans text-xs text-taupe mb-3">
                           Interested in adding this original oil painting to your collection? Click below to reach out directly.
                         </p>
                         <button
-                          onclick="inquireAboutWork('${painting.id}')"
+                          onclick="inquireAboutWork('${encodedTitle}')"
                           class="w-full py-4 sm:py-5 px-6 bg-terracotta hover:bg-terracottaDark text-espresso shadow-gallery hover:shadow-galleryHover transition-all duration-300 flex items-center justify-between group cursor-pointer"
                         >
                           <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide">
                             ${escapeHtml(painting.price)}
                           </span>
-                          <span class="text-xs uppercase tracking-[0.2em] font-semibold bg-espresso/25 group-hover:bg-espresso/40 px-4 py-2 transition-colors">
+                          <span class="font-sans text-xs uppercase tracking-[0.2em] font-semibold bg-espresso/25 group-hover:bg-espresso/40 px-4 py-2 transition-colors">
                             Inquire About This Piece &rarr;
                           </span>
                         </button>
@@ -1215,7 +1184,7 @@
                   }
                 </div>
 
-                <div class="mt-6 flex flex-wrap gap-4 text-xs text-taupe">
+                <div class="mt-6 flex flex-wrap gap-4 font-sans text-xs text-taupe">
                   <span class="inline-flex items-center gap-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Signed by Rick H. Jones
                   </span>
@@ -1227,13 +1196,14 @@
       `;
     }
 
-    function inquireAboutWork(id) {
-      const work = paintings.find((p) => p.id === id && !p.sold);
+    function inquireAboutWork(encodedTitle) {
+      const title = decodeURIComponent(encodedTitle);
+      const work = paintings.find((p) => p.title === title && !p.sold);
       navigateTo('contact', { inquiryPainting: work || null });
     }
 
     // =========================================================================
-    // VIEW 4: CONTACT PAGE
+    // VIEW 4: CONTACT PAGE (NO PHONE CARD, NO MOBILE-ONLY LABEL, NO DOT PILL, PHOENIX ARIZONA INCLUDED)
     // =========================================================================
     function renderContactView() {
       const selected = state.inquiryPainting && !state.inquiryPainting.sold ? state.inquiryPainting : null;
@@ -1243,21 +1213,6 @@
         ? `Hello Rick, I would like to inquire about purchasing "${selected.title}" (${selected.dimensions}, ${selected.price}). Please let me know availability and next steps.`
         : '';
 
-      const callCardContent = `
-        <div>
-          <div class="w-11 h-11 bg-terracotta/10 text-terracotta flex items-center justify-center mb-4 ${disableButtons ? '' : 'group-hover:bg-terracotta group-hover:text-espresso'} transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-          </div>
-          <h2 class="font-serif text-xl text-espresso">Direct Call</h2>
-          <p class="text-sm font-semibold text-terracotta mt-1 select-all">${escapeHtml(CONTACT_INFO.phoneDisplay)}</p>
-        </div>
-        <span class="text-[11px] uppercase tracking-[0.16em] text-taupe ${disableButtons ? '' : 'group-hover:text-espresso'} mt-5 block">
-          ${disableButtons ? 'Mobile Only' : 'Tap to Call &rarr;'}
-        </span>
-      `;
-
       const textCardContent = `
         <div>
           <div class="w-11 h-11 bg-sage/10 text-sage flex items-center justify-center mb-4 ${disableButtons ? '' : 'group-hover:bg-sage group-hover:text-espresso'} transition-colors">
@@ -1265,12 +1220,16 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
             </svg>
           </div>
-          <h2 class="font-serif text-xl text-espresso">Text Message</h2>
-          <p class="text-sm font-semibold text-sage mt-1 select-all">${escapeHtml(CONTACT_INFO.phoneDisplay)}</p>
+          <h2 class="font-serif text-2xl font-medium text-espresso">Text Message</h2>
+          <p class="font-sans text-sm font-semibold text-sage mt-1.5 select-all">${escapeHtml(CONTACT_INFO.phoneDisplay)}</p>
         </div>
-        <span class="text-[11px] uppercase tracking-[0.16em] text-taupe ${disableButtons ? '' : 'group-hover:text-espresso'} mt-5 block">
-          ${disableButtons ? 'Mobile Only' : 'Send SMS &rarr;'}
-        </span>
+        ${
+          disableButtons
+            ? ''
+            : `<span class="font-sans text-xs uppercase tracking-[0.18em] text-taupe group-hover:text-espresso mt-6 block">
+                Send SMS &rarr;
+              </span>`
+        }
       `;
 
       const emailCardContent = `
@@ -1280,44 +1239,47 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
-          <h2 class="font-serif text-xl text-espresso">Direct Email</h2>
-          <p class="text-xs font-semibold text-gold mt-1.5 break-all select-all">${escapeHtml(CONTACT_INFO.email)}</p>
+          <h2 class="font-serif text-2xl font-medium text-espresso">Direct Email</h2>
+          <p class="font-sans text-sm font-semibold text-gold mt-1.5 break-all select-all">${escapeHtml(CONTACT_INFO.email)}</p>
         </div>
-        <span class="text-[11px] uppercase tracking-[0.16em] text-taupe ${disableButtons ? '' : 'group-hover:text-espresso'} mt-5 block">
-          ${disableButtons ? 'Mobile Only' : 'Compose Email &rarr;'}
-        </span>
+        ${
+          disableButtons
+            ? ''
+            : `<span class="font-sans text-xs uppercase tracking-[0.18em] text-taupe group-hover:text-espresso mt-6 block">
+                Compose Email &rarr;
+              </span>`
+        }
       `;
 
       return `
         <div class="view-enter">
           <!-- Opening Statement Banner -->
           <section class="bg-linen border-b border-sand">
-            <div class="max-w-5xl mx-auto px-5 sm:px-10 py-14 sm:py-20 text-center">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-alabaster border border-sand text-xs uppercase tracking-[0.22em] text-terracotta font-semibold mb-5">
-                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                Inquiries &amp; Acquisitions
-              </span>
-              <h1 class="font-serif text-3xl sm:text-5xl text-espresso font-normal leading-tight max-w-3xl mx-auto">
+            <div class="max-w-5xl mx-auto px-5 sm:px-10 py-16 sm:py-20 text-center">
+              <h1 class="font-serif text-4xl sm:text-5xl text-espresso font-normal leading-tight max-w-3xl mx-auto">
                 If you would like to purchase any artworks please contact me.
               </h1>
-              <p class="text-taupe text-base sm:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+              <p class="font-sans text-taupe text-base sm:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
                 Reach out directly by phone, text message, or email. I respond personally to every note.
+              </p>
+              <p class="font-sans text-xs uppercase tracking-[0.2em] text-espresso/75 font-semibold mt-5">
+                ${escapeHtml(CONTACT_INFO.location)}
               </p>
             </div>
           </section>
 
-          <section class="max-w-6xl mx-auto px-5 sm:px-10 py-12 sm:py-16">
+          <section class="max-w-5xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
             <!-- Selected Painting Highlight Banner -->
             ${
               selected
                 ? `
-                <div class="mb-10 bg-sageLight text-espresso p-5 sm:p-6 border-l-4 border-terracotta shadow-gallery flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="mb-10 bg-sageLight text-espresso p-6 border-l-4 border-terracotta shadow-gallery flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div class="flex items-center gap-4">
-                    <div class="w-12 h-14 shrink-0 flex items-center justify-center text-[9px] uppercase tracking-wider text-espresso font-semibold overflow-hidden">
+                    <div class="w-12 h-14 shrink-0 flex items-center justify-center font-sans text-[10px] uppercase tracking-wider text-espresso font-semibold overflow-hidden">
                       ${selected.imageUrl ? `<img src="${escapeHtml(selected.imageUrl)}" alt="" loading="eager" decoding="async" class="w-full h-full object-contain" />` : 'Oil'}
                     </div>
                     <div>
-                      <span class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold block">
+                      <span class="font-sans text-[10px] uppercase tracking-[0.22em] text-gold font-semibold block">
                         Selected Artwork for Purchase Inquiry
                       </span>
                       <p class="font-serif text-xl sm:text-2xl text-espresso mt-0.5">
@@ -1330,7 +1292,7 @@
                   </div>
                   <button
                     onclick="navigateTo('contact', { inquiryPainting: null })"
-                    class="text-xs uppercase tracking-[0.16em] text-espresso/70 hover:text-gold underline cursor-pointer"
+                    class="font-sans text-xs uppercase tracking-[0.18em] text-espresso/70 hover:text-gold underline cursor-pointer"
                   >
                     Clear Selection
                   </button>
@@ -1339,34 +1301,23 @@
                 : ''
             }
 
-            <!-- 3 Contact Cards: Call, Text, Email -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 2 Contact Cards: Text Message & Direct Email -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               ${
                 disableButtons
                   ? `
-                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-terracotta/50 p-6 opacity-75 cursor-not-allowed flex flex-col justify-between">
-                      ${callCardContent}
-                    </div>
-                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-sage/50 p-6 opacity-75 cursor-not-allowed flex flex-col justify-between">
+                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-sage/50 p-8 opacity-75 cursor-not-allowed flex flex-col justify-between">
                       ${textCardContent}
                     </div>
-                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-gold/50 p-6 opacity-75 cursor-not-allowed flex flex-col justify-between">
+                    <div aria-disabled="true" class="bg-alabaster/70 border border-sand border-t-4 border-t-gold/50 p-8 opacity-75 cursor-not-allowed flex flex-col justify-between">
                       ${emailCardContent}
                     </div>
                   `
                   : `
-                    <!-- Direct Call -->
-                    <a
-                      href="tel:${escapeHtml(CONTACT_INFO.phoneRaw)}"
-                      class="group bg-alabaster hover:bg-linen border border-sand border-t-4 border-t-terracotta p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
-                    >
-                      ${callCardContent}
-                    </a>
-
                     <!-- Direct Text / SMS -->
                     <a
                       href="sms:${escapeHtml(CONTACT_INFO.phoneRaw)}${selected ? `?body=${encodeURIComponent(`Hi Rick, I would like to inquire about "${selected.title}" (${selected.price}).`)}` : ''}"
-                      class="group bg-alabaster hover:bg-sageLight/60 border border-sand border-t-4 border-t-sage p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
+                      class="group bg-alabaster hover:bg-sageLight/60 border border-sand border-t-4 border-t-sage p-8 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
                     >
                       ${textCardContent}
                     </a>
@@ -1374,7 +1325,7 @@
                     <!-- Direct Email -->
                     <a
                       href="mailto:${escapeHtml(CONTACT_INFO.email)}?subject=${encodeURIComponent(selected ? `Artwork Inquiry: ${selected.title}` : 'Artwork Inquiry — Rick H. Jones')}&body=${encodeURIComponent(defaultMsg)}"
-                      class="group bg-alabaster hover:bg-goldLight/70 border border-sand border-t-4 border-t-gold p-6 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
+                      class="group bg-alabaster hover:bg-goldLight/70 border border-sand border-t-4 border-t-gold p-8 shadow-sm hover:shadow-gallery transition-all duration-300 flex flex-col justify-between"
                     >
                       ${emailCardContent}
                     </a>
