@@ -184,10 +184,13 @@
 
   <script>
     // =========================================================================
-    // 0. GALLERY SCALER & FEATURE FLAGS
+    // 0. GALLERY TRUE-SCALE CONFIGURATION & FEATURE FLAGS
     // =========================================================================
-    const GALLERY_IMAGE_SCALER = 3.0;
-    const BASE_PIXELS_PER_INCH = 10;
+    // Anchor real-world scale so the widest paintings (36" wide, such as
+    // "Sunset on Camelback") span the full inner gallery container width,
+    // and every other painting scales proportionally to its exact inches.
+    const MAX_GALLERY_WIDTH_INCHES = 36;
+    const MIN_ROW_GAP_PX = 36;
 
     const FEATURES = {
       disableContactButtonsOnDesktop: true
@@ -732,26 +735,16 @@
       }
     ];
 
-    // Group paintings cleanly by orientation/scale so uniform rows align naturally
-    // without leaving tiny isolated paintings alone on a row
-    const orientationOrder = { Landscape: 1, Square: 2, Portrait: 3 };
-    const paintings = ARTWORKS
-      .map((work, originalIndex) => ({
-        ...work,
-        _index: originalIndex,
-        _area: work.widthIn * work.heightIn
-      }))
-      .sort((a, b) => {
-        const oDiff = (orientationOrder[a.orientation] || 9) - (orientationOrder[b.orientation] || 9);
-        if (oDiff !== 0) return oDiff;
-        if (b._area !== a._area) return b._area - a._area;
-        return a._index - b._index;
-      });
+    const paintings = ARTWORKS.map((work, index) => ({
+      ...work,
+      _index: index
+    }));
 
     let state = {
       view: 'about',
       selectedPaintingTitle: null,
-      inquiryPainting: null
+      inquiryPainting: null,
+      galleryInnerWidth: 1200
     };
 
     function escapeHtml(str) {
@@ -770,6 +763,149 @@
 
     function openPaintingDetail(encodedTitle) {
       navigateTo('detail', { paintingTitle: decodeURIComponent(encodedTitle) });
+    }
+
+    // =========================================================================
+    // TRUE REAL-WORLD PIXEL SCALE & CURATED MUSEUM ROW PACKING
+    // =========================================================================
+    function measureGalleryInnerWidth() {
+      const container = document.getElementById('gallery-wall-container');
+      if (container && container.clientWidth > 0) {
+        return container.clientWidth;
+      }
+      const horizontalPadding = window.innerWidth >= 640 ? 80 : 40;
+      return Math.max(280, Math.min(1280, window.innerWidth) - horizontalPadding);
+    }
+
+    function getTrueScaleDimensions(painting, containerWidth) {
+      const effectiveWidth = containerWidth || state.galleryInnerWidth || measureGalleryInnerWidth();
+      // Sunset on Camelback (36" wide) spans 100% of effectiveWidth;
+      // every other painting scales proportionally to its exact real-world inches.
+      const pixelsPerInch = effectiveWidth / MAX_GALLERY_WIDTH_INCHES;
+      const widthPx = Math.round(painting.widthIn * pixelsPerInch);
+      const heightPx = Math.round(painting.heightIn * pixelsPerInch);
+      return { widthPx, heightPx, pixelsPerInch };
+    }
+
+    /**
+     * Groups the collection into balanced horizontal gallery rows so:
+     * 1. Widest paintings (36" panoramas like Sunset on Camelback, Dusk at Superstition
+     *    Mountain, Desert Sparkle, Red Rock Cliffs) span the full gallery width.
+     * 2. Remaining paintings are relocated into height-compatible rows whose combined
+     *    widths + horizontal gaps fill ~31"–35" of width, eliminating any lone small
+     *    painting sitting isolated on a row.
+     */
+    function buildBalancedGalleryRows(items) {
+      const byTitle = new Map(items.map((p) => [p.title, p]));
+      const used = new Set();
+
+      const take = (titles) => {
+        const group = [];
+        for (const t of titles) {
+          const item = byTitle.get(t);
+          if (item && !used.has(item.title)) {
+            used.add(item.title);
+            group.push(item);
+          }
+        }
+        return group;
+      };
+
+      // Curated museum wall layout grouped by matching heights and ~32"–36" row width:
+      const curatedRowDefinitions = [
+        // Row 1: Full-width 36" signature panorama (100% gallery width)
+        ["Sunset on Camelback"],
+
+        // Row 2: Two 16" × 12" desert/mountain landscapes (32" total width)
+        ["Saguaro Sentinel", "Rays Over the Valley"],
+
+        // Row 3: Three 11" × 14" / 11" × 15" portraits (33" total width)
+        ["Superstition Trail", "Window to the Sky", "Sunset Creek"],
+
+        // Row 4: Full-width 36" × 24" desert sunset feature (100% gallery width)
+        ["Dusk at Superstition Mountain"],
+
+        // Row 5: Two 16" × 12" landscapes (32" total width)
+        ["Mirror Lake", "The Grand Tetons"],
+
+        // Row 6: Three 12" × 16" / 12" × 15" portraits (36" total width)
+        ["Through the Aspens", "Storm Coming", "The Old Juniper"],
+
+        // Row 7: 20" × 16" + 14" × 11" forest landscapes (34" total width)
+        ["The Pine Path", "Juniper Vista"],
+
+        // Row 8: Three 12" × 12" square paintings (36" total width)
+        ["Golden Slipper", "Left Behind", "Country Sunset"],
+
+        // Row 9: Full-width 36" × 24" desert feature (100% gallery width)
+        ["Desert Sparkle"],
+
+        // Row 10: 18" × 12" + 16" × 12" river & overlook landscapes (34" total width)
+        ["River Reflections", "Smoky Mountain Overlook"],
+
+        // Row 11: Three 10" × 8" + 14" × 11" studies & trails (34" total width)
+        ["Desert Lanterns", "Autumn River", "The Canyon Path"],
+
+        // Row 12: 20" × 16" + 14" × 11" trail landscapes (34" total width)
+        ["Big Boulder Trail", "Ghost Gum Tree Path"],
+
+        // Row 13: 30" × 24" desert storm centerpiece (83.3% gallery width)
+        ["Billowing Storm"],
+
+        // Row 14: Two 16" × 12" sun-dappled landscapes (32" total width)
+        ["Sunlit Path", "Canyon River"],
+
+        // Row 15: Three botanical & waterfall portraits (11" + 12" + 12" = 35" total width)
+        ["Orchid Trio", "Magenta Orchids", "White Water Cliffs"],
+
+        // Row 16: 16" × 13" + 16" × 12" botanical & mountain landscapes (32" total width)
+        ["Amaryllis Duet", "Mountain Rhododendron"],
+
+        // Row 17: Three 10" × 8" + 14" × 14" studies & birch trail (34" total width)
+        ["Study in Blue and Green", "Birch Tree Trail", "Superstition Study"],
+
+        // Row 18: Full-width 36" × 24" red rock feature (100% gallery width)
+        ["Red Rock Cliffs"],
+
+        // Row 19: 16" × 12" + 15" × 12" forest landscapes (31" total width)
+        ["Kentucky Laurel", "Bare Tree Trail"],
+
+        // Row 20: Remaining portraits paired cleanly (13" × 16" + 11" × 14" = 24" centered pair)
+        ["Peruvian Lily", "Twisted Pine"]
+      ];
+
+      const rows = [];
+      for (const def of curatedRowDefinitions) {
+        const row = take(def);
+        if (row.length > 0) {
+          rows.push(row);
+        }
+      }
+
+      // Fallback packer for any future paintings added to ARTWORKS
+      const remaining = items.filter((p) => !used.has(p.title));
+      if (remaining.length > 0) {
+        let currentRow = [];
+        let currentInches = 0;
+        for (const item of remaining) {
+          if (currentRow.length > 0 && currentInches + item.widthIn > 35) {
+            rows.push(currentRow);
+            currentRow = [];
+            currentInches = 0;
+          }
+          currentRow.push(item);
+          currentInches += item.widthIn;
+        }
+        if (currentRow.length > 0) {
+          if (currentRow.length === 1 && currentRow[0].widthIn < 24 && rows.length > 0) {
+            rows[rows.length - 1].push(currentRow[0]);
+          } else {
+            rows.push(currentRow);
+          }
+        }
+      }
+
+      return rows;
     }
 
     // =========================================================================
@@ -828,15 +964,8 @@
     }
 
     // =========================================================================
-    // TRUE RELATIVE ARTWORK RENDERER INSIDE UNIFORM GRID CELLS
+    // TRUE REAL-WORLD ARTWORK RENDERER
     // =========================================================================
-    function getRelativeScalePercent(painting) {
-      // Max real-world width in collection is 36"; scale relative width cleanly inside uniform grid cells
-      // while clamping minimum visual presence so smaller studies remain crisp and legible
-      const rawPct = (painting.widthIn / 36) * 100;
-      return Math.max(54, Math.min(100, Math.round(rawPct)));
-    }
-
     function handleArtworkImageLoad(img) {
       if (!img) return;
       img.classList.add('is-loaded');
@@ -844,19 +973,25 @@
       if (placeholder) placeholder.style.display = 'none';
     }
 
-    function renderStraightArtwork(painting, mode = 'grid', isPriority = false) {
+    function renderStraightArtwork(painting, mode = 'grid', isPriority = false, containerWidth = null) {
       const hasImage = painting.imageUrl && painting.imageUrl.trim() !== '';
       const loadingAttr = isPriority ? 'eager' : 'lazy';
       const priorityAttr = isPriority ? 'fetchpriority="high"' : '';
-      const widthPct = getRelativeScalePercent(painting);
+      const { widthPx, heightPx } = getTrueScaleDimensions(painting, containerWidth);
 
       const boxStyle =
         mode === 'grid'
-          ? `width: ${widthPct}%; aspect-ratio: ${painting.widthIn} / ${painting.heightIn}; max-height: 260px;`
+          ? `width: ${widthPx}px; height: ${heightPx}px; max-width: 100%;`
           : `width: 100%; aspect-ratio: ${painting.widthIn} / ${painting.heightIn};`;
 
       return `
-        <div style="${boxStyle}" class="relative mx-auto transition-transform duration-500 ${mode === 'grid' ? 'group-hover:-translate-y-1' : ''}">
+        <div
+          data-artwork-frame="true"
+          data-width-in="${painting.widthIn}"
+          data-height-in="${painting.heightIn}"
+          style="${boxStyle}"
+          class="relative mx-auto transition-transform duration-500 ${mode === 'grid' ? 'group-hover:-translate-y-1' : ''}"
+        >
           ${
             hasImage
               ? `
@@ -966,50 +1101,85 @@
     }
 
     // =========================================================================
-    // VIEW 2: GALLERY PAGE (STRUCTURED UNIFORM GRID)
+    // VIEW 2: GALLERY PAGE (TRUE 36"-ANCHORED PROPORTIONAL SCALE & BALANCED ROWS)
     // =========================================================================
     function renderGalleryView() {
-      const worksHtml = paintings
-        .map((painting, idx) => {
-          const isAboveFold = idx < 6;
-          const encodedTitle = encodeParam(painting.title);
+      const containerWidth = measureGalleryInnerWidth();
+      state.galleryInnerWidth = containerWidth;
+      const isCompactViewport = containerWidth < 680;
+      const rows = buildBalancedGalleryRows(paintings);
+
+      let globalIdx = 0;
+      const rowsHtml = rows
+        .map((rowPaintings) => {
+          const cardsHtml = rowPaintings
+            .map((painting) => {
+              const isAboveFold = globalIdx < 6;
+              globalIdx += 1;
+              const encodedTitle = encodeParam(painting.title);
+              const { widthPx } = getTrueScaleDimensions(painting, containerWidth);
+
+              // Keep card width locked to the painting's exact true-scale width on desktop/tablet
+              // (with a minimum floor only so narrow study captions remain crisp and uncramped)
+              const cardWidthPx = isCompactViewport
+                ? Math.min(containerWidth, Math.max(widthPx, 240))
+                : Math.max(widthPx, 210);
+
+              return `
+                <article
+                  onclick="openPaintingDetail('${encodedTitle}')"
+                  data-gallery-card="true"
+                  data-width-in="${painting.widthIn}"
+                  style="width: ${cardWidthPx}px; max-width: 100%;"
+                  class="reveal-item group cursor-pointer flex flex-col justify-end"
+                >
+                  <!-- True-Scale Artwork Stage (Bottom-aligned so physical heights compare directly) -->
+                  <div class="w-full flex items-end justify-center pb-3">
+                    ${renderStraightArtwork(painting, 'grid', isAboveFold, containerWidth)}
+                  </div>
+
+                  <!-- Artwork Caption & Price / Sold -->
+                  <div class="pt-3.5 pb-1 flex items-start justify-between gap-3 border-t border-sand/80 group-hover:border-terracotta/50 transition-colors">
+                    <div class="min-w-0">
+                      <h2 class="font-serif text-xl sm:text-2xl font-medium text-espresso group-hover:text-terracotta transition-colors leading-snug">
+                        ${escapeHtml(painting.title)}
+                      </h2>
+                      <p class="font-sans text-xs text-taupe tracking-wide mt-0.5">
+                        Original Oil &middot; ${escapeHtml(painting.dimensions)} &middot; ${painting.framed ? 'Framed' : 'Unframed'}
+                      </p>
+                    </div>
+                    ${
+                      painting.sold
+                        ? `<div class="shrink-0 flex items-center gap-1.5">
+                            <span class="font-serif text-base sm:text-lg font-semibold text-espresso/70 bg-linen px-2.5 py-0.5 border border-sand leading-none">
+                              ${escapeHtml(painting.price)}
+                            </span>
+                            <span class="font-sans text-[10px] uppercase tracking-[0.18em] font-semibold text-alabaster bg-espresso px-2 py-1 border border-espresso leading-none">
+                              Sold
+                            </span>
+                          </div>`
+                        : `<span class="shrink-0 font-serif text-base sm:text-lg font-semibold text-espresso bg-linen group-hover:bg-terracotta group-hover:text-espresso px-2.5 py-0.5 border border-sand group-hover:border-terracotta transition-colors duration-300 leading-none">
+                            ${escapeHtml(painting.price)}
+                          </span>`
+                    }
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          // Single 36" panorama rows span full width; multi-painting rows distribute evenly with balanced spacing
+          const rowJustifyClass =
+            rowPaintings.length === 1
+              ? 'justify-center'
+              : rowPaintings.length === 2
+              ? 'justify-around'
+              : 'justify-between';
 
           return `
-            <article
-              onclick="openPaintingDetail('${encodedTitle}')"
-              class="reveal-item group cursor-pointer flex flex-col justify-between bg-alabaster border border-sand/80 hover:border-terracotta/60 p-6 transition-colors duration-300"
-            >
-              <!-- Uniform Artwork Stage -->
-              <div class="w-full h-64 sm:h-72 flex items-center justify-center pb-4">
-                ${renderStraightArtwork(painting, 'grid', isAboveFold)}
-              </div>
-
-              <!-- Artwork Caption & Price / Sold -->
-              <div class="pt-4 flex items-start justify-between gap-3 border-t border-sand/80 group-hover:border-terracotta/50 transition-colors">
-                <div>
-                  <h2 class="font-serif text-xl sm:text-2xl font-medium text-espresso group-hover:text-terracotta transition-colors leading-snug">
-                    ${escapeHtml(painting.title)}
-                  </h2>
-                  <p class="font-sans text-xs text-taupe tracking-wide mt-1">
-                    Original Oil &middot; ${escapeHtml(painting.dimensions)} &middot; ${painting.framed ? 'Framed' : 'Unframed'}
-                  </p>
-                </div>
-                ${
-                  painting.sold
-                    ? `<div class="shrink-0 flex items-center gap-1.5">
-                        <span class="font-sans text-xs sm:text-sm font-semibold text-espresso/70 bg-linen px-2.5 py-1 border border-sand">
-                          ${escapeHtml(painting.price)}
-                        </span>
-                        <span class="font-sans text-[10px] uppercase tracking-[0.18em] font-semibold text-alabaster bg-espresso px-2.5 py-1 border border-espresso">
-                          Sold
-                        </span>
-                      </div>`
-                    : `<span class="shrink-0 font-sans text-xs sm:text-sm font-semibold text-espresso bg-linen group-hover:bg-terracotta group-hover:text-espresso px-2.5 py-1 border border-sand group-hover:border-terracotta transition-colors duration-300">
-                        ${escapeHtml(painting.price)}
-                      </span>`
-                }
-              </div>
-            </article>
+            <div class="w-full flex flex-wrap md:flex-nowrap items-end ${rowJustifyClass} gap-x-8 lg:gap-x-10 gap-y-14">
+              ${cardsHtml}
+            </div>
           `;
         })
         .join('');
@@ -1037,10 +1207,10 @@
             </div>
           </section>
 
-          <!-- Uniform Responsive Gallery Grid -->
+          <!-- Curated True-Scale Gallery Wall -->
           <section class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              ${worksHtml}
+            <div id="gallery-wall-container" class="w-full flex flex-col gap-y-16 sm:gap-y-20">
+              ${rowsHtml}
             </div>
           </section>
 
@@ -1060,6 +1230,34 @@
           </section>
         </div>
       `;
+    }
+
+    // Live-update exact pixel dimensions on window resize without losing scroll position
+    function syncGalleryDimensionsOnResize() {
+      if (state.view !== 'gallery') return;
+      const container = document.getElementById('gallery-wall-container');
+      if (!container) return;
+
+      const containerWidth = measureGalleryInnerWidth();
+      state.galleryInnerWidth = containerWidth;
+      const isCompactViewport = containerWidth < 680;
+      const pixelsPerInch = containerWidth / MAX_GALLERY_WIDTH_INCHES;
+
+      container.querySelectorAll('[data-artwork-frame="true"]').forEach((frame) => {
+        const wIn = parseFloat(frame.getAttribute('data-width-in')) || 12;
+        const hIn = parseFloat(frame.getAttribute('data-height-in')) || 12;
+        frame.style.width = `${Math.round(wIn * pixelsPerInch)}px`;
+        frame.style.height = `${Math.round(hIn * pixelsPerInch)}px`;
+      });
+
+      container.querySelectorAll('[data-gallery-card="true"]').forEach((card) => {
+        const wIn = parseFloat(card.getAttribute('data-width-in')) || 12;
+        const widthPx = Math.round(wIn * pixelsPerInch);
+        const cardWidthPx = isCompactViewport
+          ? Math.min(containerWidth, Math.max(widthPx, 240))
+          : Math.max(widthPx, 210);
+        card.style.width = `${cardWidthPx}px`;
+      });
     }
 
     // =========================================================================
@@ -1203,7 +1401,7 @@
     }
 
     // =========================================================================
-    // VIEW 4: CONTACT PAGE (NO PHONE CARD, NO MOBILE-ONLY LABEL, NO DOT PILL, PHOENIX ARIZONA INCLUDED)
+    // VIEW 4: CONTACT PAGE
     // =========================================================================
     function renderContactView() {
       const selected = state.inquiryPainting && !state.inquiryPainting.sold ? state.inquiryPainting : null;
@@ -1268,7 +1466,7 @@
             </div>
           </section>
 
-          <section class="max-w-5xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+          <section class="max-w-3xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
             <!-- Selected Painting Highlight Banner -->
             ${
               selected
@@ -1284,7 +1482,7 @@
                       </span>
                       <p class="font-serif text-xl sm:text-2xl text-espresso mt-0.5">
                         ${escapeHtml(selected.title)}
-                        <span class="ml-2 font-sans text-sm bg-terracotta text-espresso px-2.5 py-0.5 font-semibold">
+                        <span class="ml-2 font-serif text-base bg-terracotta text-espresso px-2.5 py-0.5 font-semibold">
                           ${escapeHtml(selected.price)}
                         </span>
                       </p>
@@ -1338,7 +1536,7 @@
     }
 
     // =========================================================================
-    // MAIN RENDER
+    // MAIN RENDER & RESIZE HANDLER
     // =========================================================================
     function render() {
       const root = document.getElementById('app-root');
@@ -1347,6 +1545,7 @@
       switch (state.view) {
         case 'gallery':
           root.innerHTML = renderGalleryView();
+          requestAnimationFrame(syncGalleryDimensionsOnResize);
           break;
         case 'detail':
           root.innerHTML = renderDetailView();
@@ -1362,6 +1561,12 @@
 
       initScrollReveal();
     }
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(syncGalleryDimensionsOnResize, 60);
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
       updateNavState();
