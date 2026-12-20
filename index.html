@@ -847,7 +847,8 @@
         return group;
       };
 
-      // Curated museum wall layout grouped by matching heights and ~32"–36" row width:
+      // Curated museum wall layout grouped by matching heights and ~32"–36" row width,
+      // with sold paintings evenly distributed throughout the gallery:
       const curatedRowDefinitions = [
         // Row 1: Full-width 36" signature panorama (100% gallery width)
         ["Sunset on Camelback"],
@@ -855,8 +856,8 @@
         // Row 2: Two 16" × 12" desert/mountain landscapes (32" total width)
         ["Saguaro Sentinel", "Rays Over the Valley"],
 
-        // Row 3: Three 11" × 14" / 11" × 15" portraits (33" total width)
-        ["Superstition Trail", "Window to the Sky", "Sunset Creek"],
+        // Row 3: Three 11" × 14" portraits — includes SOLD "Phonix #1" (33" total width)
+        ["Superstition Trail", "Phonix #1", "Window to the Sky"],
 
         // Row 4: Full-width 36" × 24" desert sunset feature (100% gallery width)
         ["Dusk at Superstition Mountain"],
@@ -864,14 +865,14 @@
         // Row 5: Two 16" × 12" landscapes (32" total width)
         ["Mirror Lake", "The Grand Tetons"],
 
-        // Row 6: Three 12" × 16" / 12" × 15" portraits (36" total width)
+        // Row 6: Three 12" × 16" portraits (36" total width)
         ["Through the Aspens", "Storm Coming", "The Old Juniper"],
 
         // Row 7: 20" × 16" + 14" × 11" forest landscapes (34" total width)
         ["The Pine Path", "Juniper Vista"],
 
-        // Row 8: Three 12" × 12" square paintings (36" total width)
-        ["Golden Slipper", "Left Behind", "Country Sunset"],
+        // Row 8: Three 12" × 12" square paintings — includes SOLD "Desert Vista" (36" total width)
+        ["Golden Slipper", "Desert Vista", "Country Sunset"],
 
         // Row 9: Full-width 36" × 24" desert feature (100% gallery width)
         ["Desert Sparkle"],
@@ -882,14 +883,14 @@
         // Row 11: Three 10" × 8" + 14" × 11" studies & trails (34" total width)
         ["Desert Lanterns", "Autumn River", "The Canyon Path"],
 
-        // Row 12: 20" × 16" + 14" × 11" trail landscapes (34" total width)
+        // Row 12: 20" × 16" + 14" × 11" trail landscapes — includes SOLD "Ghost Gum Tree Path" (34" total width)
         ["Big Boulder Trail", "Ghost Gum Tree Path"],
 
         // Row 13: 30" × 24" desert storm centerpiece (83.3% gallery width)
         ["Billowing Storm"],
 
-        // Row 14: Two 16" × 12" sun-dappled landscapes (32" total width)
-        ["Sunlit Path", "Canyon River"],
+        // Row 14: Two 16" × 12" sun-dappled landscapes — includes SOLD "Washed Out Path" (32" total width)
+        ["Sunlit Path", "Washed Out Path"],
 
         // Row 15: Three botanical & waterfall portraits (11" + 12" + 12" = 35" total width)
         ["Orchid Trio", "Magenta Orchids", "White Water Cliffs"],
@@ -897,7 +898,7 @@
         // Row 16: 16" × 13" + 16" × 12" botanical & mountain landscapes (32" total width)
         ["Amaryllis Duet", "Mountain Rhododendron"],
 
-        // Row 17: Three 10" × 8" + 14" × 14" studies & birch trail (34" total width)
+        // Row 17: Three 10" × 8" + 14" × 14" studies & birch trail — includes SOLD "Birch Tree Trail" (34" total width)
         ["Study in Blue and Green", "Birch Tree Trail", "Superstition Study"],
 
         // Row 18: Full-width 36" × 24" red rock feature (100% gallery width)
@@ -906,8 +907,11 @@
         // Row 19: 16" × 12" + 15" × 12" forest landscapes (31" total width)
         ["Kentucky Laurel", "Bare Tree Trail"],
 
-        // Row 20: Remaining portraits paired cleanly (13" × 16" + 11" × 14" = 24" centered pair)
-        ["Peruvian Lily", "Twisted Pine"]
+        // Row 20: Two 16" × 12" / 12" × 12" balanced pair — moves "Canyon River" beside "Left Behind" (28" centered pair)
+        ["Canyon River", "Left Behind"],
+
+        // Row 21: Three remaining portraits/sunsets paired cleanly (13" + 11" + 11" = 35" total width)
+        ["Peruvian Lily", "Sunset Creek", "Twisted Pine"]
       ];
 
       const rows = [];
