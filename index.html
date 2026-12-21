@@ -146,7 +146,7 @@
       <!-- Public Navigation -->
       <nav class="flex items-center gap-6 sm:gap-10">
         <button id="nav-about" onclick="navigateTo('about')" class="nav-underline font-sans text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
-          About
+          Artist
         </button>
         <button id="nav-gallery" onclick="navigateTo('gallery')" class="nav-underline font-sans text-xs sm:text-sm uppercase tracking-[0.18em] font-medium transition-colors py-1">
           Gallery
@@ -769,6 +769,30 @@
         imageUrl: "photos/Phonix.png",
         story: "Large green agave perched on a cracked boulder in the foreground, overlooking a brush-filled desert slope studded with saguaros, rugged red-brown rock formations, and distant blue mountain peaks. Signed 'RH Jones'."
       },
+      {
+        title: "Sunset on Superstition",
+        price: "$2160",
+        dimensions: "24 × 36",
+        widthIn: 36,
+        heightIn: 24,
+        framed: true,
+        orientation: "Landscape",
+        sold: true,
+        imageUrl: "photos/Sunset on Superstition.png",
+        story: "Saguaros, agave, shrubs and rocks create the field on which Superstition Mountain is planted, standing high in the sunset. Signed 'RH Jones 24'."
+      },
+      {
+        title: "unknown",
+        price: "unkown",
+        dimensions: "unkown",
+        widthIn: 24,
+        heightIn: 24,
+        framed: true,
+        orientation: "Square",
+        sold: true,
+        imageUrl: "photos/unkown.png",
+        story: "A still mountain pond reflecting towering clouds, distant blue peaks, and surrounding green trees, with a sunlit meadow and natural stone border along the water's edge."
+      }
     ];
 
     const paintings = ARTWORKS.map((work, index) => ({
@@ -1088,51 +1112,72 @@
     // =========================================================================
     function renderAboutView() {
       const hasPortrait = ARTIST_PROFILE.portraitUrl && ARTIST_PROFILE.portraitUrl.trim() !== '';
-      const bioHtml = ARTIST_PROFILE.bioParagraphs
-        .map((para) => `<p class="font-sans text-espresso/80 text-base sm:text-lg leading-relaxed">${escapeHtml(para)}</p>`)
-        .join('');
+      const aboutText = `Rick H. Jones is an experienced oil painter in Phoenix, Arizona. His vibe is representational working from reference photographs. He combines elements from multiple photos to form compositions and his color choices are vibrant. He paints the Sonoran Desert around Phoenix — saguaros at sunset, a gnarled juniper shaped by time, red rock canyons, the Superstition Mountains at dusk. In December 2025 he left gallery representation and sells his paintings directly. He is the author of the memoir Silent Rise: A City, the Arts, and a Blue-Collar Kid (2021), now also a digitally narrated audiobook.`;
+      const thenText = `Rick began Saturday morning art classes in Dayton, Ohio, in 1956, earned a BFA in painting at Wright State University in 1970 and an MFA at the Maryland Institute College of Art, Hoffberger School of Painting, in Baltimore in 1972. He taught art at Sinclair Community College in Dayton, Ohio (1972–1976) and Missouri Southern State College in Joplin, Missouri (1976–1978). He spent forty years in arts administration, including directing the Fitton Center for Creative Arts in Hamilton, Ohio. He received the 1991 Ohio Governor's Award for Arts Administration for his work in Wooster, Ohio.`;
+      const nowText = `After cancer surgery and months of hospital and rehab in 2026, I am easing back into the studio, painting the Sonoran Desert of my new home near my children and grandchildren. For forty years — from 1976 to 2017 — the workload of arts administration left no room for painting. Now I am easing back to the easel, degree by degree — physical therapy three days a week, painting what I can, when I can. I paint the desert the way it was made: by degrees. The desert suits this stage of my work: nothing here hurries, and everything here persists. I work in oils because the medium is accumulation itself — brushstroke on brushstroke, glaze on glaze, each layer changing what came before without erasing it. I paint the Sonoran Desert around Phoenix — saguaros at sunset, a gnarled juniper, rocks shaped by time and the forces of nature, red rock canyons, the Superstition Mountains at dusk. These are records of slow forces: light accumulating on a canyon wall, erosion writing its autobiography in stone, new birth emerging from the cracks. Given time, small things become the landscape. In December 2025 I left gallery representation and sell my paintings directly.`;
 
       return `
         <div class="view-enter">
-          <section class="bg-sageLight text-espresso border-b border-sand">
-            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <!-- Left: Straight Artist Portrait -->
-              <div class="lg:col-span-5">
-                <div class="max-w-md mx-auto">
+          <!-- Artist introduction: portrait and About -->
+          <section class="bg-sageLight border-b border-sand">
+            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-14 sm:py-20">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div class="w-full max-w-lg mx-auto">
                   ${
                     hasPortrait
-                      ? `<img src="${escapeHtml(ARTIST_PROFILE.portraitUrl)}" alt="Rick H. Jones" fetchpriority="high" decoding="async" class="block w-full h-auto" />`
-                      : `
-                        <div class="canvas-surface aspect-[4/5] flex flex-col items-center justify-center text-center p-8">
-                          <span class="font-serif italic text-lg text-espresso/85">
-                            Rick H. Jones
-                          </span>
-                          <span class="w-8 h-[1px] bg-terracotta mt-3"></span>
-                        </div>
-                      `
+                      ? `<img src="${escapeHtml(ARTIST_PROFILE.portraitUrl)}" alt="Rick H. Jones" fetchpriority="high" decoding="async" class="block w-full h-auto shadow-gallery" />`
+                      : `<div class="canvas-surface aspect-[4/5] flex flex-col items-center justify-center text-center p-8"><span class="font-serif italic text-lg text-espresso/85">Rick H. Jones</span><span class="w-8 h-px bg-terracotta mt-3"></span></div>`
                   }
                 </div>
+                <div class="space-y-6">
+                  <div class="space-y-3">
+                    <span class="inline-block text-taupe font-sans text-xs uppercase tracking-[0.24em] font-semibold">Rick H. Jones</span>
+                    <h1 class="font-serif text-4xl sm:text-6xl text-espresso font-normal leading-[1.08] tracking-tight">The Artist</h1>
+                    <div class="w-14 h-0.5 bg-terracotta"></div>
+                  </div>
+                  <div class="space-y-4">
+                    <h2 class="font-serif text-2xl sm:text-3xl text-espresso">About</h2>
+                    <p class="font-sans text-espresso/80 text-base sm:text-lg leading-relaxed">${escapeHtml(aboutText)}</p>
+                  </div>
+                  <div class="pt-2">
+                    <button onclick="navigateTo('gallery')" class="px-7 py-3.5 bg-terracotta hover:bg-terracottaDark text-espresso font-sans text-xs uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer">
+                      View the Gallery &rarr;
+                    </button>
+                  </div>
+                </div>
               </div>
+            </div>
+          </section>
 
-              <!-- Right: Artist Introduction -->
-              <div class="lg:col-span-7 space-y-6">
-                <span class="inline-block px-3.5 py-1.5 bg-terracotta text-espresso font-sans text-xs uppercase tracking-[0.22em] font-semibold">
-                  Rick H. Jones
-                </span>
-                <h1 class="font-serif text-4xl sm:text-6xl text-espresso font-normal leading-[1.08] tracking-tight">
-                  The Artist
-                </h1>
-                <div class="space-y-4">
-                  ${bioHtml}
-                </div>
-                <div class="pt-2">
-                  <button
-                    onclick="navigateTo('gallery')"
-                    class="px-8 py-4 bg-terracotta hover:bg-terracottaDark text-espresso font-sans text-xs uppercase tracking-[0.22em] font-semibold transition-colors cursor-pointer"
-                  >
-                    View the Gallery &rarr;
-                  </button>
-                </div>
+          <!-- Biography: Then and Now -->
+          <section class="bg-alabaster">
+            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-14 sm:py-20">
+              <div class="mb-9 sm:mb-12 text-center">
+                <span class="font-sans text-xs uppercase tracking-[0.24em] text-taupe font-semibold">The journey</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-espresso font-normal mt-2">Biography</h2>
+                <div class="w-14 h-0.5 bg-terracotta mx-auto mt-5"></div>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <article class="bg-linen/55 border border-sand/80 p-7 sm:p-9">
+                  <div class="flex items-center gap-4 mb-5">
+                    <span class="font-serif text-3xl text-terracotta">01</span>
+                    <div>
+                      <h3 class="font-serif text-2xl sm:text-3xl text-espresso">Then</h3>
+                      <p class="font-sans text-[10px] uppercase tracking-[0.2em] text-taupe mt-1">Education &amp; arts administration</p>
+                    </div>
+                  </div>
+                  <p class="font-sans text-espresso/80 text-base leading-relaxed">${escapeHtml(thenText)}</p>
+                </article>
+                <article class="bg-sageLight/65 border border-sand/80 p-7 sm:p-9">
+                  <div class="flex items-center gap-4 mb-5">
+                    <span class="font-serif text-3xl text-terracotta">02</span>
+                    <div>
+                      <h3 class="font-serif text-2xl sm:text-3xl text-espresso">Now</h3>
+                      <p class="font-sans text-[10px] uppercase tracking-[0.2em] text-taupe mt-1">Returning to the easel</p>
+                    </div>
+                  </div>
+                  <p class="font-sans text-espresso/80 text-base leading-relaxed">${escapeHtml(nowText)}</p>
+                </article>
               </div>
             </div>
           </section>
