@@ -132,7 +132,7 @@
 
   <!-- Sticky Navigation Header -->
   <header id="main-header" class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-sand/80 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-5 sm:px-10 h-20 sm:h-24 flex items-center justify-between">
+    <div class="w-[85vw] max-w-none mx-auto h-20 sm:h-24 flex items-center justify-between">
       <!-- Brand Identity -->
       <button onclick="navigateTo('about')" class="flex items-center gap-3.5 text-left group focus:outline-none">
         <span class="w-11 h-11 rounded-full bg-sageLight text-espresso font-serif text-base font-medium tracking-wider flex items-center justify-center border border-gold/40 group-hover:bg-terracotta transition-colors duration-300">
@@ -163,7 +163,7 @@
 
   <!-- Footer -->
   <footer class="bg-sageLight text-espresso/80 border-t border-charcoal mt-auto">
-    <div class="max-w-7xl mx-auto px-5 sm:px-10 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="w-[85vw] max-w-none mx-auto py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="flex items-center gap-3">
         <span class="w-2 h-2 rounded-full bg-terracotta"></span>
         <span class="font-serif text-2xl font-medium tracking-[0.06em] text-espresso">RICK H. JONES</span>
@@ -175,8 +175,8 @@
         <button onclick="navigateTo('contact')" class="text-espresso/75 hover:text-gold transition-colors">Contact</button>
       </div>
     </div>
-    <div class="border-t border-sand/30 py-5 px-5 sm:px-10">
-      <div class="max-w-7xl mx-auto font-sans text-xs text-espresso/55">
+    <div class="border-t border-sand/30 py-5">
+      <div class="w-[85vw] max-w-none mx-auto font-sans text-xs text-espresso/55">
         <span>&copy; 2026 Rick H. Jones. All artworks &amp; rights reserved.</span>
       </div>
     </div>
@@ -191,10 +191,15 @@
     // and every other painting scales proportionally to its exact inches.
     const MAX_GALLERY_WIDTH_INCHES = 36;
     const MIN_ROW_GAP_PX = 36;
+    const MOBILE_BREAKPOINT_PX = 768;
 
     const FEATURES = {
       disableContactButtonsOnDesktop: true
     };
+
+    function isMobileViewport() {
+      return window.innerWidth < MOBILE_BREAKPOINT_PX;
+    }
 
     function isMobileDevice() {
       if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
@@ -833,12 +838,17 @@
       if (container && container.clientWidth > 0) {
         return container.clientWidth;
       }
-      const horizontalPadding = window.innerWidth >= 640 ? 80 : 40;
-      return Math.max(280, Math.min(1280, window.innerWidth) - horizontalPadding);
+      return Math.max(240, Math.round(window.innerWidth * 0.85));
     }
 
     function getTrueScaleDimensions(painting, containerWidth) {
       const effectiveWidth = containerWidth || state.galleryInnerWidth || measureGalleryInnerWidth();
+      if (isMobileViewport()) {
+        // On mobile, scale every painting up proportionally to fill the full 85vw width
+        const widthPx = effectiveWidth;
+        const heightPx = Math.round((painting.heightIn / painting.widthIn) * widthPx);
+        return { widthPx, heightPx, pixelsPerInch: widthPx / painting.widthIn };
+      }
       // Sunset on Camelback (36" wide) spans 100% of effectiveWidth;
       // every other painting scales proportionally to its exact real-world inches.
       const pixelsPerInch = effectiveWidth / MAX_GALLERY_WIDTH_INCHES;
@@ -871,10 +881,7 @@
         return group;
       };
 
-
-      // Curated museum wall layout grouped by matching heights and ~32"–36" row width,
-      // with sold paintings evenly distributed throughout the gallery:
-// Curated museum wall layout grouped by matching heights and ≤ 36" row width,
+      // Curated museum wall layout grouped by matching heights and ≤ 36" row width,
       // with sold paintings evenly distributed throughout the gallery:
       const curatedRowDefinitions = [
         // Row 1: Full-width 36" signature panorama (100% gallery width)
@@ -1126,7 +1133,7 @@
         <div class="view-enter">
           <!-- Artist introduction: portrait and About -->
           <section class="bg-sageLight border-b border-sand">
-            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-14 sm:py-20">
+            <div class="w-[85vw] max-w-none mx-auto py-14 sm:py-20">
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                 <div class="w-full max-w-lg mx-auto">
                   ${
@@ -1157,7 +1164,7 @@
 
           <!-- Biography: Then and Now -->
           <section class="bg-alabaster">
-            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-14 sm:py-20">
+            <div class="w-[85vw] max-w-none mx-auto py-14 sm:py-20">
               <div class="mb-9 sm:mb-12 text-center">
                 <span class="font-sans text-xs uppercase tracking-[0.24em] text-taupe font-semibold">The journey</span>
                 <h2 class="font-serif text-4xl sm:text-5xl text-espresso font-normal mt-2">Bio</h2>
@@ -1197,7 +1204,7 @@
     function renderGalleryView() {
       const containerWidth = measureGalleryInnerWidth();
       state.galleryInnerWidth = containerWidth;
-      const isCompactViewport = containerWidth < 680;
+      const isMobile = isMobileViewport();
       const rows = buildBalancedGalleryRows(paintings);
 
       let globalIdx = 0;
@@ -1210,10 +1217,10 @@
               const encodedTitle = encodeParam(painting.title);
               const { widthPx } = getTrueScaleDimensions(painting, containerWidth);
 
-              // Keep card width locked to the painting's exact true-scale width on desktop/tablet
-              // (with a minimum floor only so narrow study captions remain crisp and uncramped)
-              const cardWidthPx = isCompactViewport
-                ? Math.min(containerWidth, Math.max(widthPx, 240))
+              // On mobile, every card scales to full 85vw container width and stacks centered.
+              // On desktop/tablet, lock to exact proportional width with a narrow caption floor.
+              const cardWidthPx = isMobile
+                ? containerWidth
                 : Math.max(widthPx, 210);
 
               return `
@@ -1222,7 +1229,7 @@
                   data-gallery-card="true"
                   data-width-in="${painting.widthIn}"
                   style="width: ${cardWidthPx}px; max-width: 100%;"
-                  class="reveal-item group cursor-pointer flex flex-col justify-end"
+                  class="reveal-item group cursor-pointer flex flex-col justify-end mx-auto md:mx-0"
                 >
                   <!-- True-Scale Artwork Stage (Bottom-aligned so physical heights compare directly) -->
                   <div class="w-full flex items-end justify-center pb-3">
@@ -1268,7 +1275,7 @@
               : 'justify-between';
 
           return `
-            <div class="w-full flex flex-wrap md:flex-nowrap items-end ${rowJustifyClass} gap-x-8 lg:gap-x-10 gap-y-14">
+            <div class="w-full flex flex-col md:flex-row md:flex-nowrap items-center md:items-end ${rowJustifyClass} gap-x-8 lg:gap-x-10 gap-y-14">
               ${cardsHtml}
             </div>
           `;
@@ -1282,7 +1289,7 @@
             <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-28 left-10 w-80 h-80 rounded-full bg-sage/10 blur-3xl pointer-events-none"></div>
 
-            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20 relative z-10">
+            <div class="w-[85vw] max-w-none mx-auto py-16 sm:py-20 relative z-10">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
                 <div class="lg:col-span-7">
                   <h1 class="font-serif text-4xl sm:text-6xl text-espresso font-normal leading-[1.08] tracking-tight">
@@ -1299,14 +1306,14 @@
           </section>
 
           <!-- Curated True-Scale Gallery Wall -->
-          <section class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+          <section class="w-[85vw] max-w-none mx-auto py-16 sm:py-20">
             <div id="gallery-wall-container" class="w-full flex flex-col gap-y-16 sm:gap-y-20">
               ${rowsHtml}
             </div>
           </section>
 
           <!-- Slim Bottom Inquiry Banner -->
-          <section class="max-w-7xl mx-auto px-5 sm:px-10 pb-16 sm:pb-20">
+          <section class="w-[85vw] max-w-none mx-auto pb-16 sm:pb-20">
             <div class="reveal-item bg-sageLight text-espresso px-6 py-6 sm:px-8 sm:py-7 border border-sand flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <p class="font-sans text-sm sm:text-base text-espresso font-medium">
                 Interested in one or more paintings? All inquiries and sales are handled by the Artist.
@@ -1330,24 +1337,35 @@
       if (!container) return;
 
       const containerWidth = measureGalleryInnerWidth();
+      const prevMobile = state.galleryInnerWidth < MOBILE_BREAKPOINT_PX;
+      const nextMobile = isMobileViewport();
       state.galleryInnerWidth = containerWidth;
-      const isCompactViewport = containerWidth < 680;
+
+      if (prevMobile !== nextMobile) {
+        render();
+        return;
+      }
+
       const pixelsPerInch = containerWidth / MAX_GALLERY_WIDTH_INCHES;
 
       container.querySelectorAll('[data-artwork-frame="true"]').forEach((frame) => {
         const wIn = parseFloat(frame.getAttribute('data-width-in')) || 12;
         const hIn = parseFloat(frame.getAttribute('data-height-in')) || 12;
-        frame.style.width = `${Math.round(wIn * pixelsPerInch)}px`;
-        frame.style.height = `${Math.round(hIn * pixelsPerInch)}px`;
+        if (nextMobile) {
+          frame.style.width = `${containerWidth}px`;
+          frame.style.height = `${Math.round((hIn / wIn) * containerWidth)}px`;
+        } else {
+          frame.style.width = `${Math.round(wIn * pixelsPerInch)}px`;
+          frame.style.height = `${Math.round(hIn * pixelsPerInch)}px`;
+        }
       });
 
       container.querySelectorAll('[data-gallery-card="true"]').forEach((card) => {
         const wIn = parseFloat(card.getAttribute('data-width-in')) || 12;
         const widthPx = Math.round(wIn * pixelsPerInch);
-        const cardWidthPx = isCompactViewport
-          ? Math.min(containerWidth, Math.max(widthPx, 240))
-          : Math.max(widthPx, 210);
-        card.style.width = `${cardWidthPx}px`;
+        card.style.width = nextMobile
+          ? `${containerWidth}px`
+          : `${Math.max(widthPx, 210)}px`;
       });
     }
 
@@ -1367,7 +1385,7 @@
         <div class="view-enter">
           <!-- Sub-bar Navigation -->
           <div class="bg-linen/80 border-b border-sand">
-            <div class="max-w-7xl mx-auto px-5 sm:px-10 py-4 flex items-center justify-between">
+            <div class="w-[85vw] max-w-none mx-auto py-4 flex items-center justify-between">
               <button
                 onclick="navigateTo('gallery')"
                 class="inline-flex items-center gap-2.5 font-sans text-xs uppercase tracking-[0.18em] font-semibold text-espresso hover:text-terracotta transition-colors cursor-pointer"
@@ -1383,7 +1401,7 @@
           </div>
 
           <!-- Two-Column Artwork Showcase -->
-          <section class="max-w-7xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+          <section class="w-[85vw] max-w-none mx-auto py-16 sm:py-20">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <!-- Left Column: Straight Artwork Image -->
               <div class="lg:col-span-7">
@@ -1544,12 +1562,12 @@
         <div class="view-enter">
           <!-- Opening Statement Banner -->
           <section class="bg-linen border-b border-sand">
-            <div class="max-w-5xl mx-auto px-5 sm:px-10 py-16 sm:py-20 text-center">
+            <div class="w-[85vw] max-w-none mx-auto py-16 sm:py-20 text-center">
               <h1 class="font-serif text-4xl sm:text-5xl text-espresso font-normal leading-tight max-w-3xl mx-auto">
                 Contact me if you would like to purchase a painting.
               </h1>
               <p class="font-sans text-taupe text-base sm:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
-                Reach out directly by text message, or email. 
+                Reach out directly by text message, or email.
               </p>
               <p class="font-sans text-xs uppercase tracking-[0.2em] text-espresso/75 font-semibold mt-5">
                 ${escapeHtml(CONTACT_INFO.location)}
@@ -1557,12 +1575,12 @@
             </div>
           </section>
 
-          <section class="max-w-3xl mx-auto px-5 sm:px-10 py-16 sm:py-20">
+          <section class="w-[85vw] max-w-none mx-auto py-16 sm:py-20">
             <!-- Selected Painting Highlight Banner -->
             ${
               selected
                 ? `
-                <div class="mb-10 bg-sageLight text-espresso p-6 border-l-4 border-terracotta shadow-gallery flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="mb-10 bg-sageLight text-espresso p-6 border-l-4 border-terracotta shadow-gallery flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 max-w-3xl mx-auto">
                   <div class="flex items-center gap-4">
                     <div class="w-12 h-14 shrink-0 flex items-center justify-center font-sans text-[10px] uppercase tracking-wider text-espresso font-semibold overflow-hidden">
                       ${selected.imageUrl ? `<img src="${escapeHtml(selected.imageUrl)}" alt="" loading="eager" decoding="async" class="w-full h-full object-contain" />` : 'Oil'}
@@ -1591,7 +1609,7 @@
             }
 
             <!-- 2 Contact Cards: Text Message & Direct Email -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
               ${
                 disableButtons
                   ? `
