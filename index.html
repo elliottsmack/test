@@ -874,6 +874,8 @@
 
       // Curated museum wall layout grouped by matching heights and ~32"–36" row width,
       // with sold paintings evenly distributed throughout the gallery:
+// Curated museum wall layout grouped by matching heights and ≤ 36" row width,
+      // with sold paintings evenly distributed throughout the gallery:
       const curatedRowDefinitions = [
         // Row 1: Full-width 36" signature panorama (100% gallery width)
         ["Sunset on Camelback"],
@@ -896,7 +898,7 @@
         // Row 7: 20" × 16" + 14" × 11" forest landscapes (34" total width)
         ["The Pine Path", "Juniper Vista"],
 
-        // Row 8: Three 12" × 12" square paintings — includes SOLD "Desert Vista" (36" total width)
+        // Row 8: Three 12" × 12" squares — includes SOLD "Desert Vista" (36" total width)
         ["Golden Slipper", "Desert Vista", "Country Sunset"],
 
         // Row 9: Full-width 36" × 24" desert feature (100% gallery width)
@@ -914,17 +916,17 @@
         // Row 13: 30" × 24" desert storm centerpiece (83.3% gallery width)
         ["Billowing Storm"],
 
-        // Row 14: Two 16" × 12" desert/mountain landscapes — includes SOLD "Sunset on Superstition" (32" total width)
+        // Row 14: Two 16" × 12" / 12" × 16" desert/mountain works — includes SOLD "Sunset on Superstition" (28" total width)
         ["Sunset on Superstition", "Mountain Rhododendron"],
 
-        // Row 15: Two 16" × 12" sun-dappled landscapes — includes SOLD "Washed Out Path" (32" total width)
+        // Row 15: Two 16" × 12" landscapes — includes SOLD "Washed Out Path" (32" total width)
         ["Sunlit Path", "Washed Out Path"],
 
         // Row 16: Three botanical & waterfall portraits (11" + 12" + 12" = 35" total width)
         ["Orchid Trio", "Magenta Orchids", "White Water Cliffs"],
 
-        // Row 17: 16" × 13" + 16" × 12" botanical & mountain landscapes — includes SOLD "Lake Reflections" (32" total width)
-        ["Amaryllis Duet", "Lake Reflections"],
+        // Row 17: 16" × 13" + 16" × 12" botanical & canyon landscapes (32" total width)
+        ["Amaryllis Duet", "Canyon River"],
 
         // Row 18: Three 10" × 8" + 14" × 14" studies & birch trail — includes SOLD "Birch Tree Trail" (34" total width)
         ["Study in Blue and Green", "Birch Tree Trail", "Superstition Study"],
@@ -935,10 +937,10 @@
         // Row 20: 16" × 12" + 15" × 12" forest landscapes (31" total width)
         ["Kentucky Laurel", "Bare Tree Trail"],
 
-        // Row 21: Three 12" × 12" / 16" × 12" works — includes "Leaning Sycamore" (40" flex-wrap / balanced)
-        ["Canyon River", "Left Behind", "Leaning Sycamore"],
+        // Row 21: Three 12" × 12" squares — includes "Leaning Sycamore" & SOLD "Lake Reflections" (36" total width)
+        ["Left Behind", "Lake Reflections", "Leaning Sycamore"],
 
-        // Row 22: Three remaining portraits/sunsets paired cleanly (13" + 11" + 11" = 35" total width)
+        // Row 22: Three remaining portraits paired cleanly (13" + 11" + 11" = 35" total width)
         ["Peruvian Lily", "Sunset Creek", "Twisted Pine"]
       ];
 
